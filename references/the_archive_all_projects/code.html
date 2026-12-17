@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Archive — All Projects | Mhmd Fazril</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D0FF32',
+        'on-primary': '#101010',
+        'surface': '#101010',
+        'on-surface': '#F3F3EE',
+        'surface-secondary': '#181818',
+        'on-surface-secondary': '#F3F3EE',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F3F3EE',
+        'on-surface-muted': '#A1A1A1',
+        'outline': '#383838',
+        'outline-subtle': '#262626',
+        'exhibit-olive': '#23261C',
+        'exhibit-slate': '#1A222B',
+        'exhibit-plum': '#231C2B',
+        'exhibit-earth': '#29211B',
+        'error': '#FF5449',
+        'on-error': '#101010',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '144px',
+        'page-margin': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-poster': ['136px', { lineHeight: '0.92', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'display-poster-mobile': ['52px', { lineHeight: '0.94', letterSpacing: '-0.035em', fontWeight: '800' }],
+        'display-xl': ['104px', { lineHeight: '0.95', letterSpacing: '-0.035em', fontWeight: '800' }],
+        'display-xl-mobile': ['44px', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg': ['80px', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.02', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['48px', { lineHeight: '1.05', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0.005em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '1.3', letterSpacing: '0.1em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-zoom': '450ms',
+        'panel-expand': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <!-- SHARED MINIMAL HEADER -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../home-desktop/FazrilPortfolioDesktop.html" class="font-display text-headline-md text-on-surface tracking-tight">
+        fazril<span class="text-primary">.</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary navigation">
+        <a href="../home-desktop/FazrilPortfolioDesktop.html#about" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">About</a>
+        <a href="#archive" class="font-label text-label-md text-primary uppercase">Work</a>
+        <a href="../home-desktop/FazrilPortfolioDesktop.html#experience" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">Experience</a>
+        <a href="../home-desktop/FazrilPortfolioDesktop.html#contact" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">Contact</a>
+        <a href="../home-desktop/FazrilPortfolioDesktop.html#contact" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Start a project conversation" class="inline-flex items-center justify-center w-11 h-11 bg-surface-elevated text-on-surface border border-outline hover:bg-primary hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="archive" class="max-w-[1440px] mx-auto px-page-margin pt-section-sm pb-section-lg">
+    <!-- ARCHIVE HEADER -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl border-b border-outline pb-gutter-xl">
+      <div>
+        <span class="font-label text-label-md text-primary uppercase block mb-gutter-sm">INDEX / 06 PROJECTS</span>
+        <h1 class="font-display text-display-poster uppercase text-on-surface">
+          THE ARCHIVE<span class="text-primary">.</span>
+        </h1>
+      </div>
+      <!-- View Mode Switcher -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="view-gallery-btn" type="button" class="bg-primary text-on-primary px-gutter-md py-gutter-sm font-label text-label-sm uppercase font-bold border border-primary">
+          Editorial Gallery
+        </button>
+        <button id="view-index-btn" type="button" class="bg-surface-elevated text-on-surface px-gutter-md py-gutter-sm font-label text-label-sm uppercase border border-outline hover:border-primary">
+          Compact Index
+        </button>
+      </div>
+    </div>
+
+    <!-- CATEGORY FILTERS -->
+    <div class="flex flex-wrap gap-gutter-sm mb-section-sm" role="tablist" aria-label="Project category filters">
+      <button type="button" data-filter="all" class="filter-btn bg-on-surface text-surface px-gutter-md py-gutter-sm font-label text-label-sm uppercase font-bold">All</button>
+      <button type="button" data-filter="web" class="filter-btn bg-surface-elevated text-on-surface-muted border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:text-primary">Web Applications</button>
+      <button type="button" data-filter="enterprise" class="filter-btn bg-surface-elevated text-on-surface-muted border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:text-primary">Enterprise Systems</button>
+      <button type="button" data-filter="saas" class="filter-btn bg-surface-elevated text-on-surface-muted border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:text-primary">SaaS</button>
+      <button type="button" data-filter="business" class="filter-btn bg-surface-elevated text-on-surface-muted border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:text-primary">Business Websites</button>
+      <button type="button" data-filter="personal" class="filter-btn bg-surface-elevated text-on-surface-muted border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:text-primary">Personal Projects</button>
+    </div>
+
+    <!-- EDITORIAL GALLERY VIEW -->
+    <div id="gallery-view" class="grid grid-cols-12 gap-gutter-2xl items-start">
+      <article class="project-item col-span-12 lg:col-span-7" data-cat="saas web personal">
+        <a href="../project-case-study/VendoraCaseStudy.html" class="block group">
+          <div class="bg-exhibit-olive border border-outline p-gutter-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsRezEhaFRVgo_7lpLIdgqnzemp746IEWc40gO-tnvP4BBJrc4W5DI6lkSMK6wFt13XepG0Ww3W-FxDnBK0XHbiAQ9QZxWz2L2toCr2khQEAYjRCrOx_OOtpFpY45KYBlQ1P3Z1HFpzUfDkSzyW00lAjQZV25ovUOV86OoRG5Uzbh42Hgmki-mUV-PKexMswpnHQopnUC3jc75NXU86sDKyDDgQDbfQIR2PBD5O91wBYd_REUgvxhIiA" alt="Vendora POS" class="w-full h-80 object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          </div>
+          <div class="pt-gutter-md flex justify-between items-start">
+            <div>
+              <span class="font-label text-label-sm text-primary uppercase">01 / Point of Sale &amp; SaaS</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Vendora</h2>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="project-item col-span-12 lg:col-span-5 lg:mt-20" data-cat="enterprise web">
+        <a href="../project-case-study/VendoraCaseStudy.html" class="block group">
+          <div class="bg-exhibit-slate border border-outline p-gutter-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDz8KMQOuKB-AHWWiF0Df-wK2oOYrPujmpEZyjwJfaZmsdDSxZDyj2oV9ceyGxMss4M2ykckgWCSMsKYew2RKbIItul5wD3J4rJ6NdT42XCIRU0TLyu-4FRZKfrW3k47bqKz3Uu6tXbOupFsDAlf1OBD7eMZSsKsvsRN3_yueziosdRF2DeRSJmyDi8_Os98PiE7pjU4nfHCtSWBe7YGi498lZ6sjFvtlMEOWWS6o0DXdbnN4nSeQ" alt="SIMAS IDS" class="w-full h-96 object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          </div>
+          <div class="pt-gutter-md flex justify-between items-start">
+            <div>
+              <span class="font-label text-label-sm text-primary uppercase">02 / Enterprise Asset Management</span>
+              <h2 class="font-headline text-headline-md text-on-surface">SIMAS IDS</h2>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="project-item col-span-12 lg:col-span-5" data-cat="enterprise web">
+        <a href="../project-case-study/VendoraCaseStudy.html" class="block group">
+          <div class="bg-exhibit-plum border border-outline p-gutter-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcWiGwnPjqmX0u99Hrfe_pfWH7EP3x0OBC1EFuJNxqFTTggFoyszYPVTC96jb7_csJaZIyhZZ1ARMq7jsaWrEOzZBhBO-4Men8i0O-Y5V2fhxW2UGBDAyvwUaKFD5Rs6rlR5u5Owx2TMwXsaD21AtxdfoRIY2dz6i_5doAuukMANXLDGpgcBnSwH22nW65yc3zNZBsmbm4Lg7D7AMQ3q5V-xp2BkrYwn3ylELO-xciOCCtT6f0qNBakE8" alt="Connector Internal System" class="w-full h-80 object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          </div>
+          <div class="pt-gutter-md flex justify-between items-start">
+            <div>
+              <span class="font-label text-label-sm text-primary uppercase">03 / Integrated Business Management</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Connector Internal System</h2>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="project-item col-span-12 lg:col-span-7 lg:mt-12" data-cat="web business">
+        <a href="../project-case-study/VendoraCaseStudy.html" class="block group">
+          <div class="bg-exhibit-earth border border-outline p-gutter-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ00QdMOun9WsPRi35Eugoy2CghMkf_ZvC5Bc8Q6xsyHXor3pTlzhIOWhqdMIRawCkZls7PsEGFoqdJ2v2BlTvTFoZ9yuST9pH_3i-XNCwR__1MYFKhfay-I3XmavDMQACMcuzRNK3Ed5jRif8-4bSK1kVy4NEccRBHG3ij_XSZWMpU4LMpYDkv6cbixAULb_LJagS3sur-xwlWkkgqxEhBF5ScdamX4XnR7pjmWemODCndFgKLw" alt="Villa Booking Management System" class="w-full h-80 object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          </div>
+          <div class="pt-gutter-md flex justify-between items-start">
+            <div>
+              <span class="font-label text-label-sm text-primary uppercase">04 / Hospitality &amp; Reservation</span>
+              <h2 class="font-headline text-headline-md text-on-surface">Villa Booking Management System</h2>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+          </div>
+        </a>
+      </article>
+
+      <!-- Additional Projects (Concepts / Prototypes) -->
+      <article class="project-item col-span-12 lg:col-span-6 bg-surface-secondary border border-outline p-gutter-xl" data-cat="business web">
+        <div class="flex justify-between items-start mb-gutter-md">
+          <span class="font-label text-label-sm text-primary uppercase">05 / Business Website · Concept</span>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">north_east</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface mb-gutter-sm">Digital Printing Website</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Katalog layanan cetak digital, kalkulator estimasi harga, dan alur pemesanan online.</p>
+      </article>
+
+      <article class="project-item col-span-12 lg:col-span-6 bg-surface-secondary border border-outline p-gutter-xl" data-cat="web personal">
+        <div class="flex justify-between items-start mb-gutter-md">
+          <span class="font-label text-label-sm text-primary uppercase">06 / Web Application · Prototype</span>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">north_east</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface mb-gutter-sm">Event Management System</h2>
+        <p class="font-body text-body-md text-on-surface-muted">Registrasi peserta, manajemen tiket, dan jadwal acara terintegrasi.</p>
+      </article>
+    </div>
+
+    <!-- COMPACT PROJECT INDEX VIEW -->
+    <div id="index-view" hidden class="border-t border-outline divide-y divide-outline border-b border-outline">
+      <a href="../project-case-study/VendoraCaseStudy.html" class="py-gutter-xl flex items-center justify-between hover:bg-surface-secondary px-gutter-md transition-colors">
+        <div class="flex items-baseline gap-gutter-lg"><span class="font-label text-label-md text-primary">01</span><span class="font-headline text-headline-md">Vendora</span></div>
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">Point of Sale &amp; SaaS</span>
+      </a>
+      <a href="../project-case-study/VendoraCaseStudy.html" class="py-gutter-xl flex items-center justify-between hover:bg-surface-secondary px-gutter-md transition-colors">
+        <div class="flex items-baseline gap-gutter-lg"><span class="font-label text-label-md text-primary">02</span><span class="font-headline text-headline-md">SIMAS IDS</span></div>
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">Enterprise Asset Management</span>
+      </a>
+      <a href="../project-case-study/VendoraCaseStudy.html" class="py-gutter-xl flex items-center justify-between hover:bg-surface-secondary px-gutter-md transition-colors">
+        <div class="flex items-baseline gap-gutter-lg"><span class="font-label text-label-md text-primary">03</span><span class="font-headline text-headline-md">Connector Internal System</span></div>
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">Integrated Business Management</span>
+      </a>
+      <a href="../project-case-study/VendoraCaseStudy.html" class="py-gutter-xl flex items-center justify-between hover:bg-surface-secondary px-gutter-md transition-colors">
+        <div class="flex items-baseline gap-gutter-lg"><span class="font-label text-label-md text-primary">04</span><span class="font-headline text-headline-md">Villa Booking Management System</span></div>
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">Hospitality &amp; Reservation</span>
+      </a>
+      <div class="py-gutter-xl flex items-center justify-between px-gutter-md">
+        <div class="flex items-baseline gap-gutter-lg"><span class="font-label text-label-md text-primary">05</span><span class="font-headline text-headline-md">Digital Printing Website</span></div>
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">Business Website · Concept</span>
+      </div>
+      <div class="py-gutter-xl flex items-center justify-between px-gutter-md">
+        <div class="flex items-baseline gap-gutter-lg"><span class="font-label text-label-md text-primary">06</span><span class="font-headline text-headline-md">Event Management System</span></div>
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">Web Application · Prototype</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-surface text-on-surface border-t border-outline py-section-sm">
+    <div class="max-w-[1440px] mx-auto px-page-margin flex justify-between font-label text-label-md text-on-surface-muted uppercase">
+      <span>© 2026 Mhmd Fazril</span>
+      <span>Indonesia / GMT+7</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var galBtn = document.getElementById('view-gallery-btn');
+      var idxBtn = document.getElementById('view-index-btn');
+      var galView = document.getElementById('gallery-view');
+      var idxView = document.getElementById('index-view');
+      if (galBtn && idxBtn && galView && idxView) {
+        galBtn.addEventListener('click', function () {
+          galView.hidden = false;
+          idxView.hidden = true;
+          galBtn.className = 'bg-primary text-on-primary px-gutter-md py-gutter-sm font-label text-label-sm uppercase font-bold border border-primary';
+          idxBtn.className = 'bg-surface-elevated text-on-surface px-gutter-md py-gutter-sm font-label text-label-sm uppercase border border-outline hover:border-primary';
+        });
+        idxBtn.addEventListener('click', function () {
+          galView.hidden = true;
+          idxView.hidden = false;
+          idxBtn.className = 'bg-primary text-on-primary px-gutter-md py-gutter-sm font-label text-label-sm uppercase font-bold border border-primary';
+          galBtn.className = 'bg-surface-elevated text-on-surface px-gutter-md py-gutter-sm font-label text-label-sm uppercase border border-outline hover:border-primary';
+        });
+      }
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.project-item').forEach(function (item) {
+            var cats = item.getAttribute('data-cat') || '';
+            item.hidden = filter !== 'all' && cats.indexOf(filter) === -1;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

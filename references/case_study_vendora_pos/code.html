@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendora POS — Case Study | Mhmd Fazril</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D0FF32',
+        'on-primary': '#101010',
+        'surface': '#101010',
+        'on-surface': '#F3F3EE',
+        'surface-secondary': '#181818',
+        'on-surface-secondary': '#F3F3EE',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F3F3EE',
+        'on-surface-muted': '#A1A1A1',
+        'outline': '#383838',
+        'outline-subtle': '#262626',
+        'exhibit-olive': '#23261C',
+        'exhibit-slate': '#1A222B',
+        'exhibit-plum': '#231C2B',
+        'exhibit-earth': '#29211B',
+        'error': '#FF5449',
+        'on-error': '#101010',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '144px',
+        'page-margin': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-poster': ['136px', { lineHeight: '0.92', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'display-poster-mobile': ['52px', { lineHeight: '0.94', letterSpacing: '-0.035em', fontWeight: '800' }],
+        'display-xl': ['104px', { lineHeight: '0.95', letterSpacing: '-0.035em', fontWeight: '800' }],
+        'display-xl-mobile': ['44px', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg': ['80px', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.02', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['48px', { lineHeight: '1.05', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0.005em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '1.3', letterSpacing: '0.1em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-zoom': '450ms',
+        'panel-expand': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <!-- SHARED MINIMAL HEADER -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../home-desktop/FazrilPortfolioDesktop.html" class="font-display text-headline-md text-on-surface tracking-tight">
+        fazril<span class="text-primary">.</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary navigation">
+        <a href="../home-desktop/FazrilPortfolioDesktop.html#about" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">About</a>
+        <a href="../all-projects/AllProjectsArchive.html" class="font-label text-label-md text-primary uppercase">Work</a>
+        <a href="../home-desktop/FazrilPortfolioDesktop.html#experience" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">Experience</a>
+        <a href="../home-desktop/FazrilPortfolioDesktop.html#contact" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">Contact</a>
+        <a href="../home-desktop/FazrilPortfolioDesktop.html#contact" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Start a project conversation" class="inline-flex items-center justify-center w-11 h-11 bg-surface-elevated text-on-surface border border-outline hover:bg-primary hover:text-on-primary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- CASE STUDY HERO -->
+    <section class="max-w-[1440px] mx-auto px-page-margin pt-section-sm pb-section-md border-b border-outline">
+      <div class="flex items-center justify-between mb-gutter-xl">
+        <a href="../all-projects/AllProjectsArchive.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary uppercase">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">west</span>
+          <span>Back to Work</span>
+        </a>
+        <span class="font-label text-label-md text-primary uppercase">01 / POINT OF SALE &amp; SAAS</span>
+      </div>
+
+      <h1 class="font-display text-display-poster uppercase text-on-surface mb-gutter-xl">
+        VENDORA <span class="text-primary">POS.</span>
+      </h1>
+
+      <!-- Full-Width Project Preview -->
+      <div class="bg-exhibit-olive border border-outline p-gutter-xl mb-gutter-xl">
+        <div class="flex justify-between font-label text-label-sm text-on-surface-muted uppercase mb-gutter-md">
+          <span>CASE STUDY 01 — PRODUCT INTERFACE</span>
+          <span>STATUS: IN DEVELOPMENT (PROTOTYPE)</span>
+        </div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsRezEhaFRVgo_7lpLIdgqnzemp746IEWc40gO-tnvP4BBJrc4W5DI6lkSMK6wFt13XepG0Ww3W-FxDnBK0XHbiAQ9QZxWz2L2toCr2khQEAYjRCrOx_OOtpFpY45KYBlQ1P3Z1HFpzUfDkSzyW00lAjQZV25ovUOV86OoRG5Uzbh42Hgmki-mUV-PKexMswpnHQopnUC3jc75NXU86sDKyDDgQDbfQIR2PBD5O91wBYd_REUgvxhIiA" alt="Vendora POS full-width interface preview" class="w-full h-[520px] object-cover border border-outline-subtle">
+      </div>
+
+      <!-- Metadata Bento Strip -->
+      <div class="grid grid-cols-12 gap-gutter-md">
+        <div class="col-span-12 md:col-span-3 bg-surface-secondary border border-outline p-gutter-lg">
+          <span class="font-label text-label-sm text-on-surface-muted uppercase block mb-gutter-xs">My Role</span>
+          <p class="font-headline text-title-lg text-on-surface">Full-Stack Web Developer</p>
+        </div>
+        <div class="col-span-12 md:col-span-5 bg-surface-secondary border border-outline p-gutter-lg">
+          <span class="font-label text-label-sm text-on-surface-muted uppercase block mb-gutter-xs">Technology Stack</span>
+          <p class="font-label text-label-md text-primary uppercase">Laravel · PHP · jQuery · Tailwind CSS · MySQL</p>
+        </div>
+        <div class="col-span-12 md:col-span-4 bg-surface-secondary border border-outline p-gutter-lg">
+          <span class="font-label text-label-sm text-on-surface-muted uppercase block mb-gutter-xs">Category &amp; Status</span>
+          <p class="font-headline text-title-lg text-on-surface">Personal SaaS · Active Build</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL STORYTELLING: PROBLEM & SOLUTION -->
+    <section class="max-w-[1440px] mx-auto px-page-margin py-section-md border-b border-outline">
+      <div class="grid grid-cols-12 gap-gutter-2xl items-start">
+        <div class="col-span-12 lg:col-span-5">
+          <span class="font-label text-label-md text-primary uppercase block mb-gutter-sm">01 / OVERVIEW &amp; PROBLEM</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mb-gutter-md">Menyederhanakan Operasional Kasir &amp; Inventaris Retail.</h2>
+        </div>
+        <div class="col-span-12 lg:col-span-6 lg:col-start-7 flex flex-col gap-gutter-lg">
+          <p class="font-body text-body-lg text-on-surface-muted">
+            Banyak usaha retail skala kecil hingga menengah masih mengandalkan pencatatan manual atau sistem kasir yang lambat dan sulit diadaptasi. Vendora dirancang sebagai aplikasi Point of Sale berbasis web yang ringan, cepat, dan terstruktur.
+          </p>
+          <div class="border-t border-outline pt-gutter-lg">
+            <h3 class="font-label text-label-md text-primary uppercase mb-gutter-sm">Project Objectives</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-muted">
+              <li>• Mempercepat alur transaksi kasir dengan antarmuka yang minim klik.</li>
+              <li>• Menyediakan manajemen katalog produk, kategori, dan stok yang sinkron secara langsung.</li>
+              <li>• Membangun arsitektur multi-tenant SaaS yang siap dikembangkan lebih lanjut.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN FEATURES BENTO -->
+    <section class="bg-surface-secondary border-b border-outline py-section-md">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <span class="font-label text-label-md text-primary uppercase block mb-gutter-sm">02 / ARCHITECTURE &amp; FEATURES</span>
+        <h2 class="font-headline text-headline-lg text-on-surface mb-gutter-xl">Key System Capabilities.</h2>
+        <div class="grid grid-cols-12 gap-gutter-md">
+          <article class="col-span-12 md:col-span-4 bg-surface border border-outline p-gutter-xl">
+            <span class="font-label text-label-sm text-primary uppercase block mb-gutter-md">F-01</span>
+            <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-sm">Cashier &amp; Cart Engine</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">Perhitungan otomatis pajak, diskon, dan cetak struk transaksi secara instan.</p>
+          </article>
+          <article class="col-span-12 md:col-span-4 bg-surface border border-outline p-gutter-xl">
+            <span class="font-label text-label-sm text-primary uppercase block mb-gutter-md">F-02</span>
+            <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-sm">Inventory &amp; Product Catalog</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">Pelacakan stok masuk-keluar dan pengelolaan SKU berbasis MySQL.</p>
+          </article>
+          <article class="col-span-12 md:col-span-4 bg-primary text-on-primary p-gutter-xl">
+            <span class="font-label text-label-sm uppercase font-bold block mb-gutter-md">F-03</span>
+            <h3 class="font-headline text-headline-sm mb-gutter-sm">Technical Challenges</h3>
+            <p class="font-body text-body-sm">Menjaga responsivitas UI kasir tetap cepat menggunakan jQuery &amp; Laravel AJAX endpoints tanpa reload halaman.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT PROJECT INTERACTIVE NAVIGATION -->
+    <section class="bg-surface border-b border-outline py-section-md">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <span class="font-label text-label-md text-on-surface-muted uppercase block mb-gutter-md">NEXT CASE STUDY</span>
+        <a href="../all-projects/AllProjectsArchive.html" class="group flex items-center justify-between gap-gutter-lg border-t border-b border-outline py-gutter-xl hover:border-primary transition-colors">
+          <div>
+            <span class="font-label text-label-md text-primary uppercase block mb-gutter-xs">02 / ENTERPRISE ASSET MANAGEMENT</span>
+            <span class="font-display text-display-xl uppercase text-on-surface group-hover:text-primary transition-colors">SIMAS IDS</span>
+          </div>
+          <span class="material-symbols-outlined text-display-lg text-on-surface group-hover:text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">north_east</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface text-on-surface py-section-sm">
+    <div class="max-w-[1440px] mx-auto px-page-margin flex flex-wrap justify-between font-label text-label-md text-on-surface-muted uppercase">
+      <span>© 2026 Mhmd Fazril</span>
+      <span>Designed with purpose. Built with code.</span>
+    </div>
+  </footer>
+
+
+</body></html>

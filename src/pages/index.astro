@@ -1,0 +1,89 @@
+---
+import Header from '../components/home/Header.astro';
+import Hero from '../components/home/Hero.astro';
+import About from '../components/home/About.astro';
+import Work from '../components/home/Work.astro';
+import Skills from '../components/home/Skills.astro';
+import Experience from '../components/home/Experience.astro';
+import DeveloperLife from '../components/home/DeveloperLife.astro';
+import Contact from '../components/home/Contact.astro';
+import Footer from '../components/home/Footer.astro';
+import Portfolio from '../layouts/Portfolio.astro';
+---
+<Portfolio title="Muhamad Fazril — Creative Web Developer Portfolio">
+  <div id="portfolio-view" class="portfolio-home">
+    <Header />
+    <main id="top">
+      <Hero />
+      <About />
+      <Work />
+      <Skills />
+      <Experience />
+      <DeveloperLife />
+      <Contact />
+    </main>
+    <Footer />
+  </div>
+
+  <script>
+    const view = document.getElementById('portfolio-view');
+
+    function toggleMenu(open: boolean, restoreFocus = true) {
+      const drawer = view?.querySelector<HTMLElement>('#mobile-menu-overlay');
+      const trigger = view?.querySelector<HTMLElement>('#menu-toggle-btn');
+      if (!drawer || !trigger) return;
+      drawer.hidden = !open;
+      trigger.setAttribute('aria-expanded', String(open));
+      for (const section of view?.querySelectorAll<HTMLElement>(':scope > header, :scope > main, :scope > footer') ?? []) {
+        section.inert = open;
+      }
+      if (open) drawer.querySelector('button')?.focus();
+      else if (restoreFocus) trigger.focus();
+    }
+
+    view?.addEventListener('click', async (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('#menu-toggle-btn')) toggleMenu(true);
+      if (target.closest('#menu-close-btn')) toggleMenu(false);
+      const link = target.closest<HTMLAnchorElement>('.menu-link');
+      if (link) {
+        toggleMenu(false, false);
+        const section = document.getElementById(link.hash.slice(1));
+        section?.setAttribute('tabindex', '-1');
+        section?.focus({ preventScroll: true });
+      }
+
+      const button = target.closest<HTMLButtonElement>('#copy-email-btn');
+      const email = view.querySelector('#email-text')?.textContent?.trim();
+      if (!button || !email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        button.textContent = 'Copied!';
+      } catch {
+        button.textContent = 'Copy unavailable';
+      }
+      window.setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+    });
+
+    view?.addEventListener('keydown', (event) => {
+      const drawer = view.querySelector('#mobile-menu-overlay:not([hidden])');
+      if (drawer && event.key === 'Escape') toggleMenu(false);
+      if (!drawer || event.key !== 'Tab') return;
+      const items = drawer.querySelectorAll<HTMLElement>('button, a[href]');
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    });
+
+    matchMedia('(min-width: 768px)').addEventListener('change', ({ matches }) => {
+      if (matches) toggleMenu(false, false);
+    });
+  </script>
+</Portfolio>

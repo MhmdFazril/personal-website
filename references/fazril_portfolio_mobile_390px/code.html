@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mhmd Fazril — Creative Web Developer Portfolio (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D0FF32',
+        'on-primary': '#101010',
+        'surface': '#101010',
+        'on-surface': '#F3F3EE',
+        'surface-secondary': '#181818',
+        'on-surface-secondary': '#F3F3EE',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F3F3EE',
+        'on-surface-muted': '#A1A1A1',
+        'outline': '#383838',
+        'outline-subtle': '#262626',
+        'exhibit-olive': '#23261C',
+        'exhibit-slate': '#1A222B',
+        'exhibit-plum': '#231C2B',
+        'exhibit-earth': '#29211B',
+        'error': '#FF5449',
+        'on-error': '#101010',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '144px',
+        'page-margin': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-poster': ['136px', { lineHeight: '0.92', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'display-poster-mobile': ['52px', { lineHeight: '0.94', letterSpacing: '-0.035em', fontWeight: '800' }],
+        'display-xl': ['104px', { lineHeight: '0.95', letterSpacing: '-0.035em', fontWeight: '800' }],
+        'display-xl-mobile': ['44px', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg': ['80px', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.02', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['48px', { lineHeight: '1.05', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0.005em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '1.3', letterSpacing: '0.1em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-zoom': '450ms',
+        'panel-expand': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 22s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+
+  <!-- MOBILE HEADER -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="px-page-margin-mobile h-16 flex items-center justify-between">
+      <a href="#top" class="font-display text-headline-md text-on-surface tracking-tight">
+        fazril<span class="text-primary">.</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#contact" aria-label="Contact Fazril" class="inline-flex items-center justify-center w-11 h-11 bg-surface-elevated text-on-surface border border-outline">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+        </a>
+        <button id="mob-menu-open" type="button" aria-label="Open menu" class="inline-flex items-center justify-center w-11 h-11 bg-primary text-on-primary border border-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXPRESSIVE FULL-SCREEN MOBILE NAVIGATION -->
+  <div id="mob-menu-drawer" hidden class="fixed inset-0 z-50 bg-surface text-on-surface flex flex-col justify-between p-page-margin-mobile">
+    <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+      <span class="font-display text-headline-md">fazril<span class="text-primary">.</span></span>
+      <button id="mob-menu-close" type="button" aria-label="Close menu" class="inline-flex items-center justify-center w-11 h-11 bg-primary text-on-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-gutter-md" aria-label="Mobile menu">
+      <a href="#about" class="mob-link font-display text-display-lg-mobile uppercase">01 / About</a>
+      <a href="#work" class="mob-link font-display text-display-lg-mobile uppercase">02 / Work</a>
+      <a href="#experience" class="mob-link font-display text-display-lg-mobile uppercase">03 / Experience</a>
+      <a href="#contact" class="mob-link font-display text-display-lg-mobile uppercase text-primary">04 / Contact</a>
+    </nav>
+    <div class="border-t border-outline pt-gutter-md flex justify-between font-label text-label-sm text-on-surface-muted uppercase">
+      <span>Indonesia / GMT+7</span>
+      <span>Portfolio / 2026</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 00 / MOBILE EDITORIAL HERO -->
+    <section class="min-h-[884px] border-b border-outline px-page-margin-mobile pt-gutter-lg pb-gutter-2xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <div class="flex items-center justify-between font-label text-label-sm uppercase">
+        <span class="text-primary">Portfolio / 2026</span>
+        <span class="text-on-surface-muted">Indonesia / GMT+7</span>
+      </div>
+
+      <!-- Intentional Headline Wrapping -->
+      <div>
+        <h1 class="font-display text-display-poster-mobile uppercase text-on-surface">
+          <span class="block">BUILDING</span>
+          <span class="block pl-gutter-xl">BEYOND</span>
+          <span class="block text-primary pl-gutter-md">CODE.</span>
+        </h1>
+      </div>
+
+      <!-- Offset Monochromatic Portrait -->
+      <div class="pl-gutter-xl">
+        <div class="border border-outline bg-surface-secondary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKOPNRDl2zxhUA2Je4IqMkC-sVC3EzQxza6LU0HJuGEDZg2GH7TURLJ1A91LS3U4VfyuikQkd9W3KdnyR1VcZdBN8M3Hl32cJf9CjJWMt4oLj1e58o-Et8VIzrUFbMdy1ZIZBdiyBtfm992Wp3j47WoQoh3pvVWyjd9df-Dua2U7oEaKCdxLeJd8OO_UdwfRIO9dH_2dSL96cL1Kzu9rI48SMWPL1_rTaKYATX4uvD361QCGn6qA" alt="Mhmd Fazril portrait" class="w-full h-64 object-cover grayscale contrast-125">
+          <div class="bg-primary text-on-primary px-gutter-md py-gutter-sm font-label text-label-sm uppercase font-bold">
+            MHMD FAZRIL — WEB DEVELOPER
+          </div>
+        </div>
+      </div>
+
+      <!-- Supporting Intro & Large Touch Targets -->
+      <div class="flex flex-col gap-gutter-md border-t border-outline-subtle pt-gutter-lg">
+        <p class="font-headline text-title-lg text-on-surface">Hey, I&#39;m Fazril.</p>
+        <p class="font-body text-body-md text-on-surface-muted">
+          Saya membangun aplikasi web, sistem bisnis, dan pengalaman digital untuk menyelesaikan permasalahan nyata.
+        </p>
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <a href="#work" class="w-full inline-flex items-center justify-between bg-primary text-on-primary px-gutter-lg py-gutter-md font-label text-label-md uppercase font-bold">
+            <span>Explore My Work</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">south_east</span>
+          </a>
+          <a href="#contact" class="w-full inline-flex items-center justify-between bg-surface text-on-surface px-gutter-lg py-gutter-md font-label text-label-md uppercase border border-outline">
+            <span>Get in Touch</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ABOUT ME -->
+    <section id="about" class="bg-surface-secondary border-b border-outline px-page-margin-mobile py-section-sm">
+      <span class="font-label text-label-sm text-primary uppercase block mb-gutter-sm">01 / THE HUMAN BEHIND THE SCREEN</span>
+      <h2 class="font-display text-display-xl-mobile uppercase text-on-surface mb-gutter-xl">
+        MORE THAN A <span class="block pl-gutter-lg text-primary">DEVELOPER.</span>
+      </h2>
+
+      <div class="pr-gutter-xl relative mb-gutter-xl">
+        <div class="border border-outline bg-surface p-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3ukZN9yihtJ8AZ4EH9KgaqCDKOFRgITNxbU_bs23tntTWai5zg_yRAa0mt3F0aVPtChC23GsKH3VYFxL3YiUgt8MS64CjEXkzLcAOyBFVahaGN-7vjfYpGLT9un5otOiu9qzbPRMTFaVp3beudv1CTdeQ37fD4Jgd9QF41_xayYoErJ917FtgVT6kybi1L6asl2n47gkpKNJTCkVN0hM77UeylA6FKrUHU6EHUFNicpr90qAk" alt="Mhmd Fazril working on laptop" class="w-full h-72 object-cover grayscale contrast-125">
+        </div>
+        <span class="bg-primary text-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm uppercase font-bold -rotate-6 inline-block absolute -top-3 right-gutter-md">IT&#39;S ME! ✳</span>
+        <p class="font-label text-label-sm text-on-surface-muted uppercase mt-gutter-sm">FIG. 01 — BEHIND THE CODE</p>
+      </div>
+
+      <h3 class="font-headline text-headline-lg-mobile text-on-surface mb-gutter-sm">Curious by nature. Developer by passion.</h3>
+      <p class="font-body text-body-md text-on-surface-muted mb-gutter-lg">
+        Saya seorang Web Developer yang memiliki ketertarikan terhadap pengembangan aplikasi web, sistem manajemen bisnis, dan teknologi.
+      </p>
+
+      <div class="border-t border-outline divide-y divide-outline border-b border-outline mb-gutter-lg">
+        <div class="py-gutter-sm flex justify-between"><span class="font-label text-label-sm text-on-surface-muted uppercase">Full name</span><span class="font-body text-body-sm">Mhmd Fazril</span></div>
+        <div class="py-gutter-sm flex justify-between"><span class="font-label text-label-sm text-on-surface-muted uppercase">Profession</span><span class="font-body text-body-sm">Web Developer</span></div>
+        <div class="py-gutter-sm flex justify-between"><span class="font-label text-label-sm text-on-surface-muted uppercase">Based in</span><span class="font-body text-body-sm">[City, Region], ID</span></div>
+        <div class="py-gutter-sm flex justify-between"><span class="font-label text-label-sm text-on-surface-muted uppercase">Timezone</span><span class="font-label text-label-sm text-primary">GMT+7</span></div>
+      </div>
+
+      <a href="#cv" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary uppercase border-b border-primary pb-1">
+        <span>Download CV</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+      </a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="bg-primary text-on-primary border-b border-on-primary py-gutter-md overflow-hidden">
+      <div class="animate-marquee font-display text-headline-md uppercase">
+        <span>DESIGN ✳ DEVELOP ✳ LEARN ✳ BUILD ✳ REPEAT ✳ DESIGN ✳ DEVELOP ✳ LEARN ✳ BUILD ✳ REPEAT ✳</span>
+      </div>
+    </div>
+
+    <!-- 02 / SELECTED WORK (ALTERNATING IMAGE WIDTHS) -->
+    <section id="work" class="bg-surface border-b border-outline px-page-margin-mobile py-section-sm">
+      <span class="font-label text-label-sm text-primary uppercase block mb-gutter-sm">02 / SELECTED WORK</span>
+      <h2 class="font-display text-display-xl-mobile uppercase text-on-surface mb-gutter-xl">
+        THINGS I&#39;VE <span class="text-primary">BUILT.</span>
+      </h2>
+
+      <div class="flex flex-col gap-gutter-2xl">
+        <article>
+          <a href="../project-case-study/VendoraCaseStudy.html" class="block">
+            <div class="bg-exhibit-olive border border-outline p-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsRezEhaFRVgo_7lpLIdgqnzemp746IEWc40gO-tnvP4BBJrc4W5DI6lkSMK6wFt13XepG0Ww3W-FxDnBK0XHbiAQ9QZxWz2L2toCr2khQEAYjRCrOx_OOtpFpY45KYBlQ1P3Z1HFpzUfDkSzyW00lAjQZV25ovUOV86OoRG5Uzbh42Hgmki-mUV-PKexMswpnHQopnUC3jc75NXU86sDKyDDgQDbfQIR2PBD5O91wBYd_REUgvxhIiA" alt="Vendora POS" class="w-full h-52 object-cover">
+            </div>
+            <div class="pt-gutter-md flex justify-between items-start gap-gutter-md">
+              <div>
+                <span class="font-label text-label-sm text-primary">01 / POINT OF SALE &amp; SAAS</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Vendora</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Laravel · PHP · jQuery · Tailwind CSS · MySQL</p>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="pl-gutter-lg">
+          <a href="../project-case-study/VendoraCaseStudy.html" class="block">
+            <div class="bg-exhibit-slate border border-outline p-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDz8KMQOuKB-AHWWiF0Df-wK2oOYrPujmpEZyjwJfaZmsdDSxZDyj2oV9ceyGxMss4M2ykckgWCSMsKYew2RKbIItul5wD3J4rJ6NdT42XCIRU0TLyu-4FRZKfrW3k47bqKz3Uu6tXbOupFsDAlf1OBD7eMZSsKsvsRN3_yueziosdRF2DeRSJmyDi8_Os98PiE7pjU4nfHCtSWBe7YGi498lZ6sjFvtlMEOWWS6o0DXdbnN4nSeQ" alt="SIMAS IDS" class="w-full h-60 object-cover">
+            </div>
+            <div class="pt-gutter-md flex justify-between items-start gap-gutter-md">
+              <div>
+                <span class="font-label text-label-sm text-primary">02 / ENTERPRISE ASSET</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">SIMAS IDS</h3>
+                <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Laravel · PHP · MySQL</p>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="pr-gutter-lg">
+          <a href="../project-case-study/VendoraCaseStudy.html" class="block">
+            <div class="bg-exhibit-plum border border-outline p-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcWiGwnPjqmX0u99Hrfe_pfWH7EP3x0OBC1EFuJNxqFTTggFoyszYPVTC96jb7_csJaZIyhZZ1ARMq7jsaWrEOzZBhBO-4Men8i0O-Y5V2fhxW2UGBDAyvwUaKFD5Rs6rlR5u5Owx2TMwXsaD21AtxdfoRIY2dz6i_5doAuukMANXLDGpgcBnSwH22nW65yc3zNZBsmbm4Lg7D7AMQ3q5V-xp2BkrYwn3ylELO-xciOCCtT6f0qNBakE8" alt="Connector Internal System" class="w-full h-56 object-cover">
+            </div>
+            <div class="pt-gutter-md flex justify-between items-start gap-gutter-md">
+              <div>
+                <span class="font-label text-label-sm text-primary">03 / BUSINESS PLATFORM</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Connector Internal System</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+            </div>
+          </a>
+        </article>
+
+        <article>
+          <a href="../project-case-study/VendoraCaseStudy.html" class="block">
+            <div class="bg-exhibit-earth border border-outline p-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ00QdMOun9WsPRi35Eugoy2CghMkf_ZvC5Bc8Q6xsyHXor3pTlzhIOWhqdMIRawCkZls7PsEGFoqdJ2v2BlTvTFoZ9yuST9pH_3i-XNCwR__1MYFKhfay-I3XmavDMQACMcuzRNK3Ed5jRif8-4bSK1kVy4NEccRBHG3ij_XSZWMpU4LMpYDkv6cbixAULb_LJagS3sur-xwlWkkgqxEhBF5ScdamX4XnR7pjmWemODCndFgKLw" alt="Villa Booking Management System" class="w-full h-52 object-cover">
+            </div>
+            <div class="pt-gutter-md flex justify-between items-start gap-gutter-md">
+              <div>
+                <span class="font-label text-label-sm text-primary">04 / HOSPITALITY</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Villa Booking System</h3>
+              </div>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <div class="mt-gutter-xl">
+        <a href="../all-projects/AllProjectsArchive.html" class="w-full inline-flex items-center justify-between bg-primary text-on-primary px-gutter-lg py-gutter-md font-label text-label-md uppercase font-bold">
+          <span>View All Projects</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 03 / RESPONSIVE BENTO GRID -->
+    <section id="skills" class="bg-surface-secondary border-b border-outline px-page-margin-mobile py-section-sm">
+      <span class="font-label text-label-sm text-primary uppercase block mb-gutter-sm">03 / MY DIGITAL TOOLBOX</span>
+      <h2 class="font-display text-display-xl-mobile uppercase text-on-surface mb-gutter-lg">GOOD TOOLS. BETTER IDEAS.</h2>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <article class="col-span-2 bg-primary text-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm uppercase font-bold">Primary Framework</span>
+          <h3 class="font-display text-headline-lg-mobile uppercase">Laravel</h3>
+          <p class="font-body text-body-sm">Web Application Development</p>
+        </article>
+        <article class="bg-surface-elevated border border-outline p-gutter-md"><h3 class="font-headline text-title-lg">PHP</h3></article>
+        <article class="bg-surface-elevated border border-outline p-gutter-md"><h3 class="font-headline text-title-lg">MySQL</h3></article>
+        <article class="bg-surface-elevated border border-outline p-gutter-md"><h3 class="font-headline text-title-lg">JavaScript</h3></article>
+        <article class="bg-surface-elevated border border-outline p-gutter-md"><h3 class="font-headline text-title-lg">Tailwind CSS</h3></article>
+        <article class="bg-surface border border-outline p-gutter-md"><h3 class="font-headline text-body-md font-bold">HTML / CSS</h3></article>
+        <article class="bg-surface border border-outline p-gutter-md"><h3 class="font-headline text-body-md font-bold">jQuery</h3></article>
+        <article class="col-span-2 bg-surface-elevated border border-outline p-gutter-md flex justify-between items-center">
+          <h3 class="font-headline text-title-lg">Linux &amp; Ubuntu Server</h3>
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">dns</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 / EXPERIENCE -->
+    <section id="experience" class="bg-surface border-b border-outline px-page-margin-mobile py-section-sm">
+      <span class="font-label text-label-sm text-primary uppercase block mb-gutter-sm">04 / PROFESSIONAL JOURNEY</span>
+      <h2 class="font-display text-display-xl-mobile uppercase text-on-surface mb-gutter-lg">ALWAYS EVOLVING.</h2>
+      <div class="border-t border-outline divide-y divide-outline border-b border-outline">
+        <details open class="group">
+          <summary class="list-none cursor-pointer py-gutter-md flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-sm text-primary block">01</span>
+              <span class="font-headline text-title-lg text-on-surface">Web Developer</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-primary group-open:rotate-45" aria-hidden="true">add</span>
+          </summary>
+          <p class="pb-gutter-md font-body text-body-sm text-on-surface-muted">[Company / Organization] · [Period]</p>
+        </details>
+        <details class="group">
+          <summary class="list-none cursor-pointer py-gutter-md flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-sm text-primary block">02</span>
+              <span class="font-headline text-title-lg text-on-surface">Freelance Developer</span>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-on-surface group-open:rotate-45" aria-hidden="true">add</span>
+          </summary>
+        </details>
+      </div>
+    </section>
+
+    <!-- 06 / CONTACT -->
+    <section id="contact" class="bg-primary text-on-primary px-page-margin-mobile py-section-sm">
+      <span class="font-label text-label-sm uppercase font-bold block mb-gutter-sm">06 / HAVE SOMETHING IN MIND?</span>
+      <h2 class="font-display text-display-poster-mobile uppercase mb-gutter-md">LET&#39;S BUILD TOGETHER.</h2>
+      <p class="font-body text-body-md mb-gutter-lg">
+        Punya ide, project, atau ingin berkolaborasi? Mari berdiskusi dan membangun sesuatu yang bermanfaat.
+      </p>
+      <a href="#email" class="w-full inline-flex items-center justify-between bg-on-primary text-primary px-gutter-lg py-gutter-md font-label text-label-md uppercase font-bold mb-gutter-lg">
+        <span>SAY HELLO</span>
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+      </a>
+      <div class="border-t border-on-primary divide-y divide-on-primary border-b border-on-primary font-label text-label-sm uppercase">
+        <div class="py-gutter-sm flex justify-between"><span>Email</span><span>[email@fazril.dev]</span></div>
+        <div class="py-gutter-sm flex justify-between"><span>WhatsApp</span><span>[+62 xxx]</span></div>
+        <div class="py-gutter-sm flex justify-between"><span>GitHub</span><span>github.com/[user]</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface text-on-surface px-page-margin-mobile py-gutter-xl">
+    <p class="font-display text-display-poster-mobile uppercase tracking-tighter border-b border-outline pb-gutter-md mb-gutter-md">
+      fazril<span class="text-primary">.</span>
+    </p>
+    <div class="flex flex-col gap-gutter-xs font-label text-label-sm text-on-surface-muted uppercase">
+      <span>© 2026 Mhmd Fazril · Indonesia / GMT+7</span>
+      <span class="text-on-surface">Designed with purpose. Built with code.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('mob-menu-open');
+      var closeBtn = document.getElementById('mob-menu-close');
+      var drawer = document.getElementById('mob-menu-drawer');
+      if (openBtn && closeBtn && drawer) {
+        openBtn.addEventListener('click', function () { drawer.hidden = false; });
+        closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+        drawer.querySelectorAll('.mob-link').forEach(function (a) {
+          a.addEventListener('click', function () { drawer.hidden = true; });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

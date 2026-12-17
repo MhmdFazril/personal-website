@@ -1,0 +1,95 @@
+---
+import { aboutMarquee } from '../../data/marquees';
+
+const marqueeText = aboutMarquee.join(' ✳ ') + ' ✳';
+---
+<section id="about" class="bg-surface-secondary border-b border-outline py-section-lg">
+  <div class="max-w-[1440px] mx-auto px-page-margin">
+    <div class="mb-section-sm">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase block mb-gutter-md">
+        01 / THE HUMAN BEHIND THE SCREEN
+      </span>
+      <h2 class="font-display text-display-xl uppercase text-on-surface">
+        <span class="block">MORE THAN A</span>
+        <span class="block lg:pl-32 text-on-surface">DEVELOPER<span class="text-primary">.</span></span>
+      </h2>
+    </div>
+
+    <!-- Magazine-Inspired Asymmetric Layout -->
+    <div class="grid grid-cols-12 gap-gutter-xl items-start">
+      <!-- Left Area: Candid Monochromatic Photo + Rotated Sticker -->
+      <div class="col-span-12 lg:col-span-5 relative">
+        <div class="relative border border-outline bg-surface p-gutter-sm">
+          <img src="/images/about-workspace.jpg" alt="Stock photo of a person writing code on a laptop" class="w-full h-[460px] object-cover grayscale contrast-125">
+          <!-- Rotated Electric Lime Sticker -->
+          <div class="bg-primary text-on-primary px-gutter-md py-gutter-sm font-label text-label-md uppercase font-bold border border-on-primary -rotate-6 inline-block absolute -top-4 -right-4">
+            WORKSPACE ✳
+          </div>
+        </div>
+        <p class="font-label text-label-sm text-on-surface-muted uppercase mt-gutter-md">
+          FIG. 01 — BEHIND THE CODE
+        </p>
+      </div>
+
+      <!-- Right Area: Biography (Positioned Slightly Lower) -->
+      <div class="col-span-12 lg:col-span-6 lg:col-start-7 lg:mt-16 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-headline-md text-on-surface text-balance">
+            Curious by nature. Developer by passion.
+          </h3>
+          <p class="font-body text-body-lg text-on-surface-muted text-pretty">
+            Saya bekerja sebagai Junior Web Developer di PT. SYS Solusi Indonesia. Saya tertarik pada pengembangan web, baik frontend maupun backend, serta pengembangan aplikasi mobile dan pengolahan data di database.
+          </p>
+        </div>
+
+        <!-- Open Typographic Personal Info Table -->
+        <div class="border-t border-outline divide-y divide-outline border-b border-outline">
+          <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Full name</span>
+            <span class="font-body text-body-md text-on-surface font-medium text-right">Muhamad Fazril</span>
+          </div>
+          <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Profession</span>
+            <span class="font-body text-body-md text-on-surface font-medium text-right">Junior Web Developer</span>
+          </div>
+          <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Based in</span>
+            <span class="font-body text-body-md text-on-surface font-medium text-right">Tangerang Selatan, Banten, Indonesia</span>
+          </div>
+          <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Timezone</span>
+            <span class="font-label text-label-md text-primary text-right tabular-nums">GMT+7</span>
+          </div>
+          <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Education</span>
+            <span class="font-body text-body-md text-on-surface font-medium text-right">Sarjana Terapan Teknologi Informasi, Politeknik Negeri Jakarta (2021-2025)</span>
+          </div>
+          <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Languages</span>
+            <span class="font-body text-body-md text-on-surface font-medium text-right">Bahasa Indonesia, English (Pra-Menengah)</span>
+          </div>
+          <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Interests</span>
+            <span class="font-body text-body-md text-on-surface font-medium text-right">Frontend, Backend, Mobile Development, Databases</span>
+          </div>
+        </div>
+
+        <div>
+          <a href="/CV_Muhamad_Fazril.pdf" download class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-primary uppercase border-b border-primary pb-1 hover:text-on-surface hover:border-on-surface transition-colors">
+            <span>Download CV</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSITION: FULL-WIDTH ELECTRIC LIME MARQUEE -->
+<div class="bg-primary text-on-primary border-b border-on-primary py-gutter-lg overflow-hidden">
+  <div class="animate-marquee flex items-center gap-gutter-2xl font-display text-headline-lg uppercase tracking-tight">
+    <span>{marqueeText}</span>
+    <span aria-hidden="true">{marqueeText}</span>
+    <span aria-hidden="true">{marqueeText}</span>
+  </div>
+</div>

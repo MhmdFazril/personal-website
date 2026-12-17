@@ -1,0 +1,329 @@
+---
+import Portfolio from '../../layouts/Portfolio.astro';
+---
+<Portfolio title="The Archive — All Projects | Muhamad Fazril" secondary>
+  <!-- SHARED MINIMAL HEADER -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="/" class="font-display text-headline-md text-on-surface tracking-tight">
+          fazril<span class="text-primary">.</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary navigation">
+          <a href="/#about" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">About</a>
+          <a href="#archive" class="font-label text-label-md text-primary uppercase">Work</a>
+          <a href="/#experience" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">Experience</a>
+          <a href="/#contact" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">Contact</a>
+          <a href="/#contact" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Start a project conversation" class="inline-flex items-center justify-center w-11 h-11 bg-surface-elevated text-on-surface border border-outline hover:bg-primary hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+  
+    <main id="archive" class="max-w-[1440px] mx-auto px-page-margin pt-section-sm pb-section-lg">
+      <!-- ARCHIVE HEADER -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-xl border-b border-outline pb-gutter-xl">
+        <div>
+          <span class="font-label text-label-md text-primary uppercase block mb-gutter-sm">INDEX / 10 PROJECTS</span>
+          <h1 class="font-display text-display-poster uppercase text-on-surface">
+            THE ARCHIVE<span class="text-primary">.</span>
+          </h1>
+        </div>
+        <!-- View Mode Switcher -->
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Project view">
+          <button id="view-gallery-btn" aria-controls="gallery-view" aria-pressed="true" type="button" class="bg-primary text-on-primary px-gutter-md py-gutter-sm font-label text-label-sm uppercase font-bold border border-primary">
+            Editorial Gallery
+          </button>
+          <button id="view-index-btn" aria-controls="index-view" aria-pressed="false" type="button" class="bg-surface-elevated text-on-surface px-gutter-md py-gutter-sm font-label text-label-sm uppercase border border-outline hover:border-primary">
+            Compact Index
+          </button>
+        </div>
+      </div>
+  
+      <!-- CATEGORY FILTERS -->
+      <div class="flex flex-wrap gap-gutter-sm mb-section-sm" role="group" aria-label="Project category filters">
+        <button type="button" data-filter="all" aria-controls="project-results" aria-pressed="true" class="filter-btn border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:border-primary">Semua</button>
+        <button type="button" data-filter="enterprise" aria-controls="project-results" aria-pressed="false" class="filter-btn border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:border-primary">Sistem Bisnis</button>
+        <button type="button" data-filter="catalog" aria-controls="project-results" aria-pressed="false" class="filter-btn border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:border-primary">Katalog Digital</button>
+        <button type="button" data-filter="learning-assessment" aria-controls="project-results" aria-pressed="false" class="filter-btn border border-outline px-gutter-md py-gutter-sm font-label text-label-sm uppercase hover:border-primary">Pembelajaran &amp; Asesmen</button>
+      </div>
+  
+      <div id="project-results">
+        <!-- PROJECT GALLERY -->
+        <div id="gallery-view" class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-12">
+          {/*
+          <article class="project-item col-span-12 lg:col-span-7" data-cat="saas web personal">
+            <a href="/projects/vendora/" class="block group">
+              <div class="bg-exhibit-olive border border-outline p-gutter-lg">
+                <img src="/images/vendora-pos.jpg" alt="Hands holding a payment terminal" class="w-full h-80 object-cover transition-transform duration-image-zoom group-hover:scale-105">
+              </div>
+              <div class="pt-gutter-md flex justify-between items-start">
+                <div>
+                  <span class="font-label text-label-sm text-primary uppercase">01 / Point of Sale &amp; SaaS</span>
+                  <h2 class="font-headline text-headline-md text-on-surface">Vendora</h2>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">north_east</span>
+              </div>
+            </a>
+          </article>
+          */}
+          <article class="project-item lg:col-span-5 min-w-0 border border-outline bg-surface-secondary" data-cat="enterprise">
+            <img src="/images/simas-inventory.jpg" alt="Boxes organized on shelves in a warehouse" class="aspect-[2/1] w-full lg:aspect-auto lg:h-40 border-b border-outline object-cover" loading="lazy">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Manajemen Aset</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">Sistem Informasi Manajemen Aset (SIMAS)</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Mengintegrasikan alur pengadaan di Oracle ERP dengan SIMAS untuk PT Surveyor Indonesia agar aset hasil pengadaan masuk ke sistem. SIMAS mencakup pencatatan, inventarisasi, mutasi, pemeliharaan, dan penghapusan aset.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">Oracle ERP · Laravel · jQuery · PostgreSQL · Postman (pengujian API) · SSO (autentikasi)</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-4 min-w-0 border border-outline bg-surface-secondary" data-cat="enterprise">
+            <img src="/images/connector-analytics.jpg" alt="Laptop displaying an analytics graph" class="aspect-[2/1] w-full lg:aspect-auto lg:h-40 border-b border-outline object-cover" loading="lazy">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Pengadaan Aset</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">E-Pengadaan</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Menambahkan fitur permintaan pengadaan (requisition) untuk PT Surveyor Indonesia dan mengimplementasikan alur pengadaan aset single-line, mulai dari profiling aset hingga aset tercatat di SIMAS.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">Laravel · jQuery · MySQL · Integrasi SIMAS</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-3 min-w-0 border border-outline bg-surface-secondary" data-cat="enterprise">
+            <img src="/images/about-workspace.jpg" alt="Foto ilustrasi ruang kerja dengan laptop" class="aspect-[2/1] w-full lg:aspect-auto lg:h-40 border-b border-outline object-cover" loading="lazy">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Operasional Internal</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">Sistem Operasional Divisi Umum</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Untuk PT Surveyor Indonesia, mengembangkan API aplikasi mobile, mengotomatiskan penjadwalan inspeksi ruang kerja bulanan, dan mengembangkan fitur reservasi ruang rapat.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">Laravel · jQuery · MySQL · Postman (pengujian API)</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-5 min-w-0 border border-outline bg-surface-secondary" data-cat="enterprise">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Persiapan Pembangunan</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">Sistem Pengelolaan Pembangunan Sekolah</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Mengembangkan modul master data, dashboard, dan alur persiapan pembangunan sekolah untuk lembaga pemerintahan (Banpres), mencakup verifikasi, Rencana Anggaran Biaya (RAB), pengelolaan paket material, pemilihan surveyor, hingga finalisasi revenue.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">Laravel · Bootstrap · jQuery · MySQL</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-3 min-w-0 border border-outline bg-surface-secondary" data-cat="enterprise">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Manajemen Vendor</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">Vendor Management System</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Menelusuri dan memperbaiki bug serta mengimplementasikan perubahan sesuai permintaan pengguna pada aplikasi manajemen vendor PT Surveyor Indonesia.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">Laravel · jQuery · Bootstrap · MySQL</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-4 min-w-0 border border-outline bg-surface-secondary" data-cat="enterprise">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Manajemen Proyek Event</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">CMS Pengelolaan Proyek Event</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Mendiskusikan kebutuhan dan mengimplementasikan alur pengelolaan proyek event di CMS, mulai dari penentuan klien dan brand, penyusunan RAB, hingga pengelolaan MO, BAST, dan invoice. Mengembangkan Kanban board untuk memantau progres proyek.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">NestJS · Next.js · Prisma ORM · PostgreSQL</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-3 min-w-0 border border-outline bg-surface-secondary" data-cat="enterprise">
+            <div class="p-gutter-md sm:p-gutter-lg">
+            <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Manajemen SDM</p>
+            <h2 class="font-headline text-headline-sm text-on-surface">Hive HRMS</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Memperbaiki bug dan mengembangkan fitur Hive untuk memenuhi kebutuhan pengguna yang belum tercakup.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">Next.js · NestJS · Prisma ORM · PostgreSQL</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-3 min-w-0 border border-outline bg-surface-secondary" data-cat="catalog">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Katalog Digital</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">E-Catalog Indah Pesona Printing</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Mengembangkan panel admin berbasis Filament untuk mengelola testimoni, ulasan, katalog, dan banner utama situs.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">Laravel · Filament · Tailwind CSS</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-3 min-w-0 border border-outline bg-surface-secondary" data-cat="learning-assessment">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">Ujian Online</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">IMEV-12 Online Assessment</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Mengembangkan modul ujian online dengan fitur pengacakan soal saat peserta mengerjakan ujian.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">CodeIgniter 4 · Tailwind CSS · MySQL</p>
+            </div>
+          </article>
+
+          <article class="project-item lg:col-span-3 min-w-0 border border-outline bg-surface-secondary" data-cat="learning-assessment">
+            <div class="p-gutter-md sm:p-gutter-lg">
+              <p class="mb-gutter-xs font-label text-label-sm uppercase text-primary">LMS</p>
+              <h2 class="font-headline text-headline-sm text-on-surface">LMS SMK Grafika YL</h2>
+              <p class="mt-gutter-xs font-body text-body-sm text-on-surface-muted">Mengembangkan LMS untuk SMK Grafika Yayasan Lektur, mencakup pengelolaan course, pengajar, kelas, siswa, jadwal mata pelajaran, pertemuan mingguan, dan asesmen.</p>
+              <p class="mt-gutter-sm font-label text-label-sm text-on-surface-muted">Laravel · jQuery · MySQL · Tailwind CSS</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- COMPACT PROJECT INDEX VIEW -->
+        <div id="index-view" hidden class="border-t border-outline divide-y divide-outline border-b border-outline">
+          <div class="py-gutter-xl flex items-center justify-between gap-gutter-md px-gutter-md">
+            <span class="font-headline text-headline-md">Sistem Pengelolaan Pembangunan Sekolah</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Persiapan Pembangunan</span>
+          </div>
+          {/*
+          <a href="/projects/vendora/" class="py-gutter-xl flex items-center justify-between hover:bg-surface-secondary px-gutter-md transition-colors">
+            <span class="font-headline text-headline-md">Vendora</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Point of Sale &amp; SaaS</span>
+          </a>
+          */}
+          <a aria-disabled="true" class="py-gutter-xl flex items-center justify-between hover:bg-surface-secondary px-gutter-md transition-colors">
+            <span class="font-headline text-headline-md">Sistem Informasi Manajemen Aset (SIMAS)</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Enterprise Asset Management</span>
+          </a>
+          <a aria-disabled="true" class="py-gutter-xl flex items-center justify-between hover:bg-surface-secondary px-gutter-md transition-colors">
+            <span class="font-headline text-headline-md">E-Pengadaan</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Pengadaan Aset</span>
+          </a>
+          <a aria-disabled="true" class="py-gutter-xl flex items-center justify-between hover:bg-surface-secondary px-gutter-md transition-colors">
+            <span class="font-headline text-headline-md">Sistem Operasional Divisi Umum</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Operasional Internal</span>
+          </a>
+          <div class="py-gutter-xl flex items-center justify-between px-gutter-md">
+            <span class="font-headline text-headline-md">E-Catalog Indah Pesona Printing</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Katalog Digital</span>
+          </div>
+          <div class="py-gutter-xl flex items-center justify-between px-gutter-md">
+            <span class="font-headline text-headline-md">IMEV-12 Online Assessment</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Ujian Online</span>
+          </div>
+          <div class="py-gutter-xl flex items-center justify-between gap-gutter-md px-gutter-md">
+            <span class="font-headline text-headline-md">LMS SMK Grafika YL</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">LMS</span>
+          </div>
+          <div class="py-gutter-xl flex items-center justify-between gap-gutter-md px-gutter-md">
+            <span class="font-headline text-headline-md">Vendor Management System</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Manajemen Vendor</span>
+          </div>
+          <div class="py-gutter-xl flex items-center justify-between gap-gutter-md px-gutter-md">
+            <span class="font-headline text-headline-md">CMS Pengelolaan Proyek Event</span>
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Manajemen Proyek Event</span>
+          </div>
+          <div class="py-gutter-xl flex items-center justify-between gap-gutter-md px-gutter-md">
+          <span class="font-headline text-headline-md">Hive HRMS</span>
+          <span class="font-label text-label-sm text-on-surface-muted uppercase">Manajemen SDM</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  
+    <footer class="bg-surface text-on-surface border-t border-outline py-section-sm">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex justify-between font-label text-label-md text-on-surface-muted uppercase">
+        <span>© 2026 Muhamad Fazril</span>
+        <span>Indonesia / GMT+7</span>
+      </div>
+    </footer>
+
+  <style is:global>
+    #view-gallery-btn,
+    #view-index-btn,
+    .filter-btn {
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    #project-results {
+      view-transition-name: project-results;
+    }
+
+    ::view-transition-group(root) {
+      animation-duration: 0s;
+    }
+
+    ::view-transition-group(project-results),
+    ::view-transition-old(project-results),
+    ::view-transition-new(project-results) {
+      animation-duration: 220ms;
+      animation-timing-function: ease-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-gallery-btn,
+      #view-index-btn,
+      .filter-btn {
+        transition: none;
+      }
+    }
+  </style>
+
+  <script>
+    const results = document.getElementById('project-results');
+    const gallery = document.getElementById('gallery-view');
+    const index = document.getElementById('index-view');
+    const galleryButton = document.getElementById('view-gallery-btn');
+    const indexButton = document.getElementById('view-index-btn');
+    const filters = [...document.querySelectorAll<HTMLButtonElement>('.filter-btn')];
+    const projects = [...document.querySelectorAll<HTMLElement>('.project-item')];
+    const rows = [...(index?.children ?? [])].filter((row): row is HTMLElement => row instanceof HTMLElement);
+    let currentFilter = 'all';
+    let showGallery = true;
+    let activeTransition: ViewTransition | undefined;
+    let fallbackAnimation: Animation | undefined;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function renderView() {
+      if (gallery) gallery.hidden = !showGallery;
+      if (index) index.hidden = showGallery;
+      galleryButton?.setAttribute('aria-pressed', String(showGallery));
+      indexButton?.setAttribute('aria-pressed', String(!showGallery));
+    }
+
+    function filterProjects() {
+      for (const button of filters) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === currentFilter));
+      }
+      projects.forEach((project) => {
+        const categories = project.dataset.cat?.split(' ') ?? [];
+        project.hidden = currentFilter !== 'all' && !categories.includes(currentFilter);
+        const title = project.querySelector('h2')?.textContent?.trim();
+        const row = rows.find((item) => item.querySelector('.font-headline')?.textContent?.trim() === title);
+        if (row) row.hidden = project.hidden;
+      });
+    }
+
+    function updateResults(update: () => void) {
+      activeTransition?.skipTransition();
+      fallbackAnimation?.cancel();
+
+      if (reducedMotion.matches) {
+        update();
+        return;
+      }
+
+      if (document.startViewTransition) {
+        activeTransition = document.startViewTransition(update);
+        return;
+      }
+
+      update();
+      fallbackAnimation = results?.animate(
+        [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 220, easing: 'ease-out' },
+      );
+    }
+
+    function setView(nextShowGallery: boolean) {
+      if (showGallery === nextShowGallery) return;
+      showGallery = nextShowGallery;
+      updateResults(renderView);
+    }
+
+    renderView();
+    filterProjects();
+    galleryButton?.addEventListener('click', () => setView(true));
+    indexButton?.addEventListener('click', () => setView(false));
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        const nextFilter = button.dataset.filter ?? 'all';
+        if (nextFilter === currentFilter) return;
+        currentFilter = nextFilter;
+        updateResults(filterProjects);
+      });
+    }
+  </script>
+</Portfolio>

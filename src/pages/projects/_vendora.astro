@@ -1,0 +1,133 @@
+---
+import Portfolio from '../../layouts/Portfolio.astro';
+---
+<Portfolio title="Vendora POS — Case Study | Muhamad Fazril" secondary>
+  <!-- SHARED MINIMAL HEADER -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="/" class="font-display text-headline-md text-on-surface tracking-tight">
+          fazril<span class="text-primary">.</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary navigation">
+          <a href="/#about" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">About</a>
+          <a href="/projects/" class="font-label text-label-md text-primary uppercase">Work</a>
+          <a href="/#experience" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">Experience</a>
+          <a href="/#contact" class="font-label text-label-md text-on-surface-muted hover:text-primary uppercase">Contact</a>
+          <a href="/#contact" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Start a project conversation" class="inline-flex items-center justify-center w-11 h-11 bg-surface-elevated text-on-surface border border-outline hover:bg-primary hover:text-on-primary transition-colors">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+  
+    <main>
+      <!-- CASE STUDY HERO -->
+      <section class="max-w-[1440px] mx-auto px-page-margin pt-section-sm pb-section-md border-b border-outline">
+        <div class="flex items-center justify-between mb-gutter-xl">
+          <a href="/projects/" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary uppercase">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">west</span>
+            <span>Back to Work</span>
+          </a>
+          <span class="font-label text-label-md text-primary uppercase">01 / POINT OF SALE &amp; SAAS</span>
+        </div>
+  
+        <h1 class="font-display text-display-poster uppercase text-on-surface mb-gutter-xl">
+          VENDORA <span class="text-primary">POS.</span>
+        </h1>
+  
+        <!-- Full-Width Project Preview -->
+        <div class="bg-exhibit-olive border border-outline p-gutter-xl mb-gutter-xl">
+          <div class="flex justify-between font-label text-label-sm text-on-surface-muted uppercase mb-gutter-md">
+            <span>CASE STUDY 01 — ILLUSTRATIVE PHOTO</span>
+            <span>STATUS: IN DEVELOPMENT (PROTOTYPE)</span>
+          </div>
+          <img src="/images/vendora-pos.jpg" alt="Hands holding a payment terminal" class="w-full h-[520px] object-cover border border-outline-subtle">
+        </div>
+  
+        <!-- Metadata Bento Strip -->
+        <div class="grid grid-cols-12 gap-gutter-md">
+          <div class="col-span-12 md:col-span-3 bg-surface-secondary border border-outline p-gutter-lg">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase block mb-gutter-xs">My Role</span>
+            <p class="font-headline text-title-lg text-on-surface">Full-Stack Web Developer</p>
+          </div>
+          <div class="col-span-12 md:col-span-5 bg-surface-secondary border border-outline p-gutter-lg">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase block mb-gutter-xs">Technology Stack</span>
+            <p class="font-label text-label-md text-primary uppercase">Laravel · PHP · jQuery · Tailwind CSS · MySQL</p>
+          </div>
+          <div class="col-span-12 md:col-span-4 bg-surface-secondary border border-outline p-gutter-lg">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase block mb-gutter-xs">Category &amp; Status</span>
+            <p class="font-headline text-title-lg text-on-surface">Personal SaaS · Active Build</p>
+          </div>
+        </div>
+      </section>
+  
+      <!-- EDITORIAL STORYTELLING: PROBLEM & SOLUTION -->
+      <section class="max-w-[1440px] mx-auto px-page-margin py-section-md border-b border-outline">
+        <div class="grid grid-cols-12 gap-gutter-2xl items-start">
+          <div class="col-span-12 lg:col-span-5">
+            <span class="font-label text-label-md text-primary uppercase block mb-gutter-sm">01 / OVERVIEW &amp; PROBLEM</span>
+            <h2 class="font-headline text-headline-lg text-on-surface mb-gutter-md">Menyederhanakan Operasional Kasir &amp; Inventaris Retail.</h2>
+          </div>
+          <div class="col-span-12 lg:col-span-6 lg:col-start-7 flex flex-col gap-gutter-lg">
+            <p class="font-body text-body-lg text-on-surface-muted">
+              Banyak usaha retail skala kecil hingga menengah masih mengandalkan pencatatan manual atau sistem kasir yang lambat dan sulit diadaptasi. Vendora dirancang sebagai aplikasi Point of Sale berbasis web yang ringan, cepat, dan terstruktur.
+            </p>
+            <div class="border-t border-outline pt-gutter-lg">
+              <h3 class="font-label text-label-md text-primary uppercase mb-gutter-sm">Project Objectives</h3>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-muted">
+                <li>• Mempercepat alur transaksi kasir dengan antarmuka yang minim klik.</li>
+                <li>• Menyediakan manajemen katalog produk, kategori, dan stok yang sinkron secara langsung.</li>
+                <li>• Membangun arsitektur multi-tenant SaaS yang siap dikembangkan lebih lanjut.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+  
+      <!-- MAIN FEATURES BENTO -->
+      <section class="bg-surface-secondary border-b border-outline py-section-md">
+        <div class="max-w-[1440px] mx-auto px-page-margin">
+          <span class="font-label text-label-md text-primary uppercase block mb-gutter-sm">02 / ARCHITECTURE &amp; FEATURES</span>
+          <h2 class="font-headline text-headline-lg text-on-surface mb-gutter-xl">Key System Capabilities.</h2>
+          <div class="grid grid-cols-12 gap-gutter-md">
+            <article class="col-span-12 md:col-span-4 bg-surface border border-outline p-gutter-xl">
+              <span class="font-label text-label-sm text-primary uppercase block mb-gutter-md">F-01</span>
+              <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-sm">Cashier &amp; Cart Engine</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Perhitungan otomatis pajak, diskon, dan cetak struk transaksi secara instan.</p>
+            </article>
+            <article class="col-span-12 md:col-span-4 bg-surface border border-outline p-gutter-xl">
+              <span class="font-label text-label-sm text-primary uppercase block mb-gutter-md">F-02</span>
+              <h3 class="font-headline text-headline-sm text-on-surface mb-gutter-sm">Inventory &amp; Product Catalog</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Pelacakan stok masuk-keluar dan pengelolaan SKU berbasis MySQL.</p>
+            </article>
+            <article class="col-span-12 md:col-span-4 bg-primary text-on-primary p-gutter-xl">
+              <span class="font-label text-label-sm uppercase font-bold block mb-gutter-md">F-03</span>
+              <h3 class="font-headline text-headline-sm mb-gutter-sm">Technical Challenges</h3>
+              <p class="font-body text-body-sm">Menjaga responsivitas UI kasir tetap cepat menggunakan jQuery &amp; Laravel AJAX endpoints tanpa reload halaman.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+  
+      <!-- NEXT PROJECT INTERACTIVE NAVIGATION -->
+      <section class="bg-surface border-b border-outline py-section-md">
+        <div class="max-w-[1440px] mx-auto px-page-margin">
+          <span class="font-label text-label-md text-on-surface-muted uppercase block mb-gutter-md">NEXT CASE STUDY</span>
+          <a href="/projects/" class="group flex items-center justify-between gap-gutter-lg border-t border-b border-outline py-gutter-xl hover:border-primary transition-colors">
+            <div>
+              <span class="font-label text-label-md text-primary uppercase block mb-gutter-xs">02 / ENTERPRISE ASSET MANAGEMENT</span>
+              <span class="font-display text-display-xl uppercase text-on-surface group-hover:text-primary transition-colors">SIMAS IDS</span>
+            </div>
+            <span class="material-symbols-outlined text-display-lg text-on-surface group-hover:text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  
+    <footer class="bg-surface text-on-surface py-section-sm">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex flex-wrap justify-between font-label text-label-md text-on-surface-muted uppercase">
+        <span>© 2026 Muhamad Fazril</span>
+        <span>Designed with purpose. Built with code.</span>
+      </div>
+    </footer>
+</Portfolio>

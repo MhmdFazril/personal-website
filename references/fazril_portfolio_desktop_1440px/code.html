@@ -1,0 +1,936 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mhmd Fazril — Creative Web Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D0FF32',
+        'on-primary': '#101010',
+        'surface': '#101010',
+        'on-surface': '#F3F3EE',
+        'surface-secondary': '#181818',
+        'on-surface-secondary': '#F3F3EE',
+        'surface-elevated': '#202020',
+        'on-surface-elevated': '#F3F3EE',
+        'on-surface-muted': '#A1A1A1',
+        'outline': '#383838',
+        'outline-subtle': '#262626',
+        'exhibit-olive': '#23261C',
+        'exhibit-slate': '#1A222B',
+        'exhibit-plum': '#231C2B',
+        'exhibit-earth': '#29211B',
+        'error': '#FF5449',
+        'on-error': '#101010',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '144px',
+        'page-margin': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-poster': ['136px', { lineHeight: '0.92', letterSpacing: '-0.04em', fontWeight: '800' }],
+        'display-poster-mobile': ['52px', { lineHeight: '0.94', letterSpacing: '-0.035em', fontWeight: '800' }],
+        'display-xl': ['104px', { lineHeight: '0.95', letterSpacing: '-0.035em', fontWeight: '800' }],
+        'display-xl-mobile': ['44px', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg': ['80px', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-lg-mobile': ['36px', { lineHeight: '1.02', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'headline-lg': ['48px', { lineHeight: '1.05', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['32px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['24px', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '1.35', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '1.55', letterSpacing: '0.005em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '1.3', letterSpacing: '0.1em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-zoom': '450ms',
+        'panel-expand': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-zoom': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-zoom': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'panel-expand': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee { animation: none; }
+    }
+    .tech-grid-bg {
+      background-image: linear-gradient(to right, rgba(56, 56, 56, 0.25) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(56, 56, 56, 0.25) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden">
+
+  <!-- NAVIGATION: MINIMAL PERSONAL BRANDING -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="font-display text-headline-md text-on-surface tracking-tight">
+        fazril<span class="text-primary">.</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary navigation">
+        <a href="#about" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change uppercase">About</a>
+        <a href="#work" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change uppercase">Work</a>
+        <a href="#experience" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change uppercase">Experience</a>
+        <a href="#contact" class="font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change uppercase">Contact</a>
+        <a href="#cv" class="font-label text-label-md text-on-surface border-b border-outline hover:border-primary hover:text-primary pb-0.5 transition-colors duration-state-change uppercase">Download CV</a>
+        <!-- COMPONENT: button-icon -->
+        <a href="#contact" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Start a project conversation" class="inline-flex items-center justify-center w-11 h-11 bg-surface-elevated text-on-surface border border-outline hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+        </a>
+      </nav>
+
+      <button id="menu-toggle-btn" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-11 h-11 bg-surface-elevated text-on-surface border border-outline">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- FULL-SCREEN MOBILE / OVERLAY MENU -->
+  <div id="mobile-menu-overlay" hidden class="fixed inset-0 z-50 bg-surface text-on-surface flex flex-col justify-between p-gutter-xl">
+    <div class="flex items-center justify-between border-b border-outline pb-gutter-lg">
+      <span class="font-display text-headline-md">fazril<span class="text-primary">.</span></span>
+      <button id="menu-close-btn" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-11 h-11 bg-primary text-on-primary border border-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-gutter-md" aria-label="Mobile menu">
+      <a href="#about" class="menu-link font-display text-headline-lg uppercase hover:text-primary transition-colors">01 / About</a>
+      <a href="#work" class="menu-link font-display text-headline-lg uppercase hover:text-primary transition-colors">02 / Work</a>
+      <a href="#experience" class="menu-link font-display text-headline-lg uppercase hover:text-primary transition-colors">03 / Experience</a>
+      <a href="#contact" class="menu-link font-display text-headline-lg uppercase text-primary">04 / Contact</a>
+    </nav>
+    <div class="border-t border-outline pt-gutter-lg flex items-center justify-between font-label text-label-md text-on-surface-muted uppercase">
+      <span>Indonesia / GMT+7</span>
+      <span>Portfolio / 2026</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- 00 / HERO — BUILDING BEYOND CODE -->
+    <section class="relative min-h-[1024px] tech-grid-bg border-b border-outline overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin pt-gutter-2xl pb-section-sm flex flex-col justify-between min-h-[1024px] gap-gutter-2xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Top Technical Metadata Bar -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-label text-label-md text-primary uppercase">Portfolio / 2026</span>
+            <span class="text-on-surface-muted font-label text-label-md">/</span>
+            <span class="font-label text-label-md text-on-surface-muted uppercase">Indonesia / GMT+7</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-gutter-sm font-label text-label-md text-on-surface-muted uppercase">
+            <span class="inline-block w-2 h-2 bg-primary rounded-full"></span>
+            <span>Web Apps &amp; Enterprise Systems</span>
+          </div>
+        </div>
+
+        <!-- Asymmetric Hero Poster Composition -->
+        <div class="relative grid grid-cols-12 gap-gutter-lg items-end">
+          <!-- Oversized Poster Headline -->
+          <div class="col-span-12 lg:col-span-9 relative z-20">
+            <h1 class="font-display text-display-poster-mobile lg:text-display-poster uppercase text-on-surface select-none">
+              <span class="block">BUILDING</span>
+              <span class="block lg:pl-24">BEYOND</span>
+              <span class="block text-primary lg:pl-12">CODE.</span>
+            </h1>
+          </div>
+
+          <!-- Offset Monochromatic Portrait (Right / Lower-Right) -->
+          <div class="col-span-12 lg:col-span-4 lg:col-start-9 lg:-mt-40 relative z-10">
+            <!-- Fine Circular Outline & Large Asterisk -->
+            <div class="hidden lg:flex items-center justify-center w-40 h-40 rounded-full border border-outline absolute -top-16 -left-16 pointer-events-none">
+              <span class="font-display text-headline-lg text-primary">✳</span>
+            </div>
+
+            <div class="relative border border-outline bg-surface-secondary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKOPNRDl2zxhUA2Je4IqMkC-sVC3EzQxza6LU0HJuGEDZg2GH7TURLJ1A91LS3U4VfyuikQkd9W3KdnyR1VcZdBN8M3Hl32cJf9CjJWMt4oLj1e58o-Et8VIzrUFbMdy1ZIZBdiyBtfm992Wp3j47WoQoh3pvVWyjd9df-Dua2U7oEaKCdxLeJd8OO_UdwfRIO9dH_2dSL96cL1Kzu9rI48SMWPL1_rTaKYATX4uvD361QCGn6qA" alt="Monochromatic editorial portrait of Mhmd Fazril" class="w-full h-[380px] object-cover grayscale contrast-125">
+              <!-- Electric Lime Identification Strip -->
+              <div class="bg-primary text-on-primary px-gutter-md py-gutter-sm flex items-center justify-between border-t border-on-primary">
+                <span class="font-label text-label-md uppercase font-bold">MHMD FAZRIL — WEB DEVELOPER</span>
+                <span class="font-label text-label-sm uppercase">ID / 00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower-Left Supporting Introduction & Actions -->
+        <div class="grid grid-cols-12 gap-gutter-lg items-end pt-gutter-lg border-t border-outline-subtle">
+          <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-md">
+            <p class="font-headline text-headline-sm text-on-surface">Hey, I&#39;m Fazril.</p>
+            <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+              Saya membangun aplikasi web, sistem bisnis, dan pengalaman digital untuk menyelesaikan permasalahan nyata.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="#work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-md font-label uppercase tracking-wider border border-primary hover:bg-on-surface hover:border-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Explore My Work</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">south_east</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-on-surface px-gutter-lg py-gutter-md font-label uppercase tracking-wider border border-outline hover:border-primary hover:text-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Get in Touch</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-span-12 lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-md text-on-surface-muted uppercase">
+              <a href="#github" class="hover:text-primary transition-colors">GitHub ↗</a>
+              <a href="#linkedin" class="hover:text-primary transition-colors">LinkedIn ↗</a>
+              <a href="#instagram" class="hover:text-primary transition-colors">Instagram ↗</a>
+              <a href="#contact" class="hover:text-primary transition-colors">Email ↗</a>
+            </div>
+            <div class="hidden xl:flex items-center gap-gutter-xs font-label text-label-sm text-on-surface-muted uppercase pl-gutter-lg border-l border-outline">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">south</span>
+              <span>Scroll</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ABOUT ME — THE HUMAN BEHIND THE SCREEN -->
+    <section id="about" class="bg-surface-secondary border-b border-outline py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="mb-section-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase block mb-gutter-md">
+            01 / THE HUMAN BEHIND THE SCREEN
+          </span>
+          <h2 class="font-display text-display-xl uppercase text-on-surface">
+            <span class="block">MORE THAN A</span>
+            <span class="block lg:pl-32 text-on-surface">DEVELOPER<span class="text-primary">.</span></span>
+          </h2>
+        </div>
+
+        <!-- Magazine-Inspired Asymmetric Layout -->
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Area: Candid Monochromatic Photo + Rotated Sticker -->
+          <div class="col-span-12 lg:col-span-5 relative">
+            <div class="relative border border-outline bg-surface p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3ukZN9yihtJ8AZ4EH9KgaqCDKOFRgITNxbU_bs23tntTWai5zg_yRAa0mt3F0aVPtChC23GsKH3VYFxL3YiUgt8MS64CjEXkzLcAOyBFVahaGN-7vjfYpGLT9un5otOiu9qzbPRMTFaVp3beudv1CTdeQ37fD4Jgd9QF41_xayYoErJ917FtgVT6kybi1L6asl2n47gkpKNJTCkVN0hM77UeylA6FKrUHU6EHUFNicpr90qAk" alt="Candid monochromatic photograph of Mhmd Fazril working on a laptop" class="w-full h-[460px] object-cover grayscale contrast-125">
+              <!-- Rotated Electric Lime Sticker -->
+              <div class="bg-primary text-on-primary px-gutter-md py-gutter-sm font-label text-label-md uppercase font-bold border border-on-primary -rotate-6 inline-block absolute -top-4 -right-4">
+                IT&#39;S ME! ✳
+              </div>
+            </div>
+            <p class="font-label text-label-sm text-on-surface-muted uppercase mt-gutter-md">
+              FIG. 01 — BEHIND THE CODE
+            </p>
+          </div>
+
+          <!-- Right Area: Biography (Positioned Slightly Lower) -->
+          <div class="col-span-12 lg:col-span-6 lg:col-start-7 lg:mt-16 flex flex-col gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-md text-on-surface text-balance">
+                Curious by nature. Developer by passion.
+              </h3>
+              <p class="font-body text-body-lg text-on-surface-muted text-pretty">
+                Saya seorang Web Developer yang memiliki ketertarikan terhadap pengembangan aplikasi web, sistem manajemen bisnis, dan teknologi. Saya menikmati proses mengubah ide menjadi solusi digital yang fungsional, terstruktur, dan bermanfaat.
+              </p>
+            </div>
+
+            <!-- Open Typographic Personal Info Table -->
+            <div class="border-t border-outline divide-y divide-outline border-b border-outline">
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Full name</span>
+                <span class="font-body text-body-md text-on-surface font-medium text-right">Mhmd Fazril</span>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Profession</span>
+                <span class="font-body text-body-md text-on-surface font-medium text-right">Web Developer</span>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Based in</span>
+                <span class="font-body text-body-md text-on-surface font-medium text-right">[City, Region], Indonesia</span>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Timezone</span>
+                <span class="font-label text-label-md text-primary text-right tabular-nums">GMT+7</span>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Education</span>
+                <span class="font-body text-body-md text-on-surface font-medium text-right">[Education]</span>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Languages</span>
+                <span class="font-body text-body-md text-on-surface font-medium text-right">[Languages]</span>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Interests</span>
+                <span class="font-body text-body-md text-on-surface font-medium text-right">Web Applications, Enterprise Systems, SaaS</span>
+              </div>
+            </div>
+
+            <div>
+              <a href="#cv" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-primary uppercase border-b border-primary pb-1 hover:text-on-surface hover:border-on-surface transition-colors">
+                <span>Download CV</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSITION: FULL-WIDTH ELECTRIC LIME MARQUEE -->
+    <div class="bg-primary text-on-primary border-b border-on-primary py-gutter-lg overflow-hidden">
+      <div class="animate-marquee flex items-center gap-gutter-2xl font-display text-headline-lg uppercase tracking-tight">
+        <span>DESIGN ✳ DEVELOP ✳ LEARN ✳ BUILD ✳ REPEAT ✳</span>
+        <span>DESIGN ✳ DEVELOP ✳ LEARN ✳ BUILD ✳ REPEAT ✳</span>
+        <span>DESIGN ✳ DEVELOP ✳ LEARN ✳ BUILD ✳ REPEAT ✳</span>
+      </div>
+    </div>
+
+    <!-- 02 / SELECTED PROJECTS — THINGS I'VE BUILT -->
+    <section id="work" class="bg-surface border-b border-outline py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="grid grid-cols-12 gap-gutter-lg items-end mb-section-md">
+          <div class="col-span-12 lg:col-span-8">
+            <span class="font-label text-label-md text-primary uppercase block mb-gutter-md">
+              02 / SELECTED WORK
+            </span>
+            <h2 class="font-display text-display-xl uppercase text-on-surface">
+              <span class="block">THINGS I&#39;VE</span>
+              <span class="block lg:pl-24 text-primary">BUILT.</span>
+            </h2>
+          </div>
+          <div class="col-span-12 lg:col-span-4 lg:pb-gutter-sm">
+            <p class="font-body text-body-md text-on-surface-muted text-pretty">
+              Kurasi aplikasi web, sistem manajemen bisnis, dan platform SaaS yang dirancang untuk efisiensi operasional nyata.
+            </p>
+          </div>
+        </div>
+
+        <!-- Staggered Asymmetric Editorial Gallery -->
+        <!-- Row 1: Project 01 (7 cols) & Project 02 (5 cols, offset lower) -->
+        <div class="grid grid-cols-12 gap-gutter-2xl items-start mb-section-md">
+          <!-- Project 01 — Vendora -->
+          <article class="col-span-12 lg:col-span-7 group">
+            <a href="../project-case-study/VendoraCaseStudy.html" class="block">
+              <div class="bg-exhibit-olive border border-outline p-gutter-lg overflow-hidden relative">
+                <div class="flex items-center justify-between mb-gutter-md font-label text-label-sm text-on-surface-muted uppercase">
+                  <span>01 / POINT OF SALE &amp; SAAS</span>
+                  <span>ILLUSTRATIVE PREVIEW</span>
+                </div>
+                <div class="overflow-hidden border border-outline-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsRezEhaFRVgo_7lpLIdgqnzemp746IEWc40gO-tnvP4BBJrc4W5DI6lkSMK6wFt13XepG0Ww3W-FxDnBK0XHbiAQ9QZxWz2L2toCr2khQEAYjRCrOx_OOtpFpY45KYBlQ1P3Z1HFpzUfDkSzyW00lAjQZV25ovUOV86OoRG5Uzbh42Hgmki-mUV-PKexMswpnHQopnUC3jc75NXU86sDKyDDgQDbfQIR2PBD5O91wBYd_REUgvxhIiA" alt="Vendora Point of Sale web application interface preview" class="w-full h-[380px] object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+                </div>
+              </div>
+              <div class="pt-gutter-lg flex items-start justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-label text-label-md text-primary">01</span>
+                    <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">Vendora</h3>
+                    <span class="font-label text-label-sm text-on-surface-muted uppercase border border-outline px-gutter-sm py-gutter-xs">In Development</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-muted max-w-prose">
+                    A web-based Point of Sale application designed to simplify retail transactions, product management, and business operations.
+                  </p>
+                  <p class="font-label text-label-sm text-on-surface-muted uppercase pt-gutter-xs">
+                    Laravel · PHP · jQuery · Tailwind CSS · MySQL
+                  </p>
+                </div>
+                <span class="inline-flex items-center justify-center w-12 h-12 border border-outline bg-surface-elevated text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
+                </span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 02 — SIMAS IDS (Significantly Lower) -->
+          <article class="col-span-12 lg:col-span-5 lg:mt-24 group">
+            <a href="../project-case-study/VendoraCaseStudy.html" class="block">
+              <div class="bg-exhibit-slate border border-outline p-gutter-lg overflow-hidden relative">
+                <div class="flex items-center justify-between mb-gutter-md font-label text-label-sm text-on-surface-muted uppercase">
+                  <span>02 / ENTERPRISE ASSET MANAGEMENT</span>
+                  <span>ILLUSTRATIVE PREVIEW</span>
+                </div>
+                <div class="overflow-hidden border border-outline-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDz8KMQOuKB-AHWWiF0Df-wK2oOYrPujmpEZyjwJfaZmsdDSxZDyj2oV9ceyGxMss4M2ykckgWCSMsKYew2RKbIItul5wD3J4rJ6NdT42XCIRU0TLyu-4FRZKfrW3k47bqKz3Uu6tXbOupFsDAlf1OBD7eMZSsKsvsRN3_yueziosdRF2DeRSJmyDi8_Os98PiE7pjU4nfHCtSWBe7YGi498lZ6sjFvtlMEOWWS6o0DXdbnN4nSeQ" alt="SIMAS IDS Enterprise Asset Management interface preview" class="w-full h-[420px] object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+                </div>
+              </div>
+              <div class="pt-gutter-lg flex items-start justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-label text-label-md text-primary">02</span>
+                    <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">SIMAS IDS</h3>
+                    <span class="font-label text-label-sm text-on-surface-muted uppercase border border-outline px-gutter-sm py-gutter-xs">Enterprise</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-muted max-w-prose">
+                    An enterprise asset management system featuring asset registration, inventory, asset mutation, maintenance, utilization, document scheduling, and approval workflows.
+                  </p>
+                  <p class="font-label text-label-sm text-on-surface-muted uppercase pt-gutter-xs">
+                    Laravel · PHP · MySQL · Tailwind CSS
+                  </p>
+                </div>
+                <span class="inline-flex items-center justify-center w-12 h-12 border border-outline bg-surface-elevated text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
+                </span>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <!-- Row 2: Project 03 (5 cols, slightly lower) & Project 04 (7 cols) -->
+        <div class="grid grid-cols-12 gap-gutter-2xl items-start mb-section-sm">
+          <!-- Project 03 — Connector Internal System -->
+          <article class="col-span-12 lg:col-span-5 lg:mt-16 group">
+            <a href="../project-case-study/VendoraCaseStudy.html" class="block">
+              <div class="bg-exhibit-plum border border-outline p-gutter-lg overflow-hidden relative">
+                <div class="flex items-center justify-between mb-gutter-md font-label text-label-sm text-on-surface-muted uppercase">
+                  <span>03 / INTEGRATED BUSINESS MANAGEMENT</span>
+                  <span>ILLUSTRATIVE PREVIEW</span>
+                </div>
+                <div class="overflow-hidden border border-outline-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcWiGwnPjqmX0u99Hrfe_pfWH7EP3x0OBC1EFuJNxqFTTggFoyszYPVTC96jb7_csJaZIyhZZ1ARMq7jsaWrEOzZBhBO-4Men8i0O-Y5V2fhxW2UGBDAyvwUaKFD5Rs6rlR5u5Owx2TMwXsaD21AtxdfoRIY2dz6i_5doAuukMANXLDGpgcBnSwH22nW65yc3zNZBsmbm4Lg7D7AMQ3q5V-xp2BkrYwn3ylELO-xciOCCtT6f0qNBakE8" alt="Connector Internal System platform interface preview" class="w-full h-[400px] object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+                </div>
+              </div>
+              <div class="pt-gutter-lg flex items-start justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-label text-label-md text-primary">03</span>
+                    <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">Connector Internal System</h3>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-muted max-w-prose">
+                    An integrated internal business platform combining campaign management, CRM, HRMS, project management, analytics, and operational workflows.
+                  </p>
+                  <p class="font-label text-label-sm text-on-surface-muted uppercase pt-gutter-xs">
+                    Laravel · REST API · JavaScript · MySQL
+                  </p>
+                </div>
+                <span class="inline-flex items-center justify-center w-12 h-12 border border-outline bg-surface-elevated text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
+                </span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 04 — Villa Booking Management System -->
+          <article class="col-span-12 lg:col-span-7 group">
+            <a href="../project-case-study/VendoraCaseStudy.html" class="block">
+              <div class="bg-exhibit-earth border border-outline p-gutter-lg overflow-hidden relative">
+                <div class="flex items-center justify-between mb-gutter-md font-label text-label-sm text-on-surface-muted uppercase">
+                  <span>04 / HOSPITALITY &amp; RESERVATION</span>
+                  <span>ILLUSTRATIVE PREVIEW</span>
+                </div>
+                <div class="overflow-hidden border border-outline-subtle">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQ00QdMOun9WsPRi35Eugoy2CghMkf_ZvC5Bc8Q6xsyHXor3pTlzhIOWhqdMIRawCkZls7PsEGFoqdJ2v2BlTvTFoZ9yuST9pH_3i-XNCwR__1MYFKhfay-I3XmavDMQACMcuzRNK3Ed5jRif8-4bSK1kVy4NEccRBHG3ij_XSZWMpU4LMpYDkv6cbixAULb_LJagS3sur-xwlWkkgqxEhBF5ScdamX4XnR7pjmWemODCndFgKLw" alt="Villa Booking Management System web interface preview" class="w-full h-[380px] object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+                </div>
+              </div>
+              <div class="pt-gutter-lg flex items-start justify-between gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-md">
+                    <span class="font-label text-label-md text-primary">04</span>
+                    <h3 class="font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">Villa Booking Management System</h3>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-muted max-w-prose">
+                    A property reservation management system supporting villa rentals, room reservations, booking calendars, and flexible pricing.
+                  </p>
+                  <p class="font-label text-label-sm text-on-surface-muted uppercase pt-gutter-xs">
+                    Laravel · PHP · Tailwind CSS · MySQL
+                  </p>
+                </div>
+                <span class="inline-flex items-center justify-center w-12 h-12 border border-outline bg-surface-elevated text-on-surface group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
+                </span>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <!-- View All Projects CTA Aligned Right -->
+        <div class="flex justify-end pt-gutter-lg border-t border-outline-subtle">
+          <a href="../all-projects/AllProjectsArchive.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="group inline-flex items-center gap-gutter-md bg-primary text-on-primary px-gutter-lg sm:px-gutter-xl py-gutter-md font-label uppercase tracking-wider border border-primary hover:bg-on-surface hover:border-on-surface transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">View All Projects</span>
+            <span class="material-symbols-outlined text-title-lg transition-transform duration-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / SKILLS — GOOD TOOLS. BETTER IDEAS. -->
+    <section id="skills" class="bg-surface-secondary border-b border-outline py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
+        <div class="mb-section-sm">
+          <span class="font-label text-label-md text-primary uppercase block mb-gutter-md">
+            03 / MY DIGITAL TOOLBOX
+          </span>
+          <h2 class="font-display text-display-xl-mobile lg:text-display-xl uppercase text-on-surface">
+            <span class="block">GOOD TOOLS.</span>
+            <span class="block lg:pl-20">BETTER IDEAS<span class="text-primary">.</span></span>
+          </h2>
+        </div>
+
+        <!-- Neo-Brutalist Asymmetric Bento Grid -->
+        <div class="grid grid-cols-12 gap-gutter-md">
+          <!-- Featured Laravel Block (~40% width: 5 cols, 2 rows) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-12 lg:col-span-5 lg:row-span-2 bg-primary text-on-primary border border-primary p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex items-start justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase font-bold">Primary Framework</span>
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">deployed_code</span>
+            </div>
+            <div>
+              <h3 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg uppercase mb-gutter-sm">Laravel</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md font-medium">
+                Web Application Development — scalable backend architecture, Eloquent ORM, queues, and enterprise business workflows.
+              </p>
+            </div>
+            <div class="border-t border-on-primary pt-gutter-md flex items-center justify-between font-label text-label-sm uppercase">
+              <span>Core Stack / 01</span>
+              <span>PHP Ecosystem</span>
+            </div>
+          </article>
+
+          <!-- PHP & MySQL -->
+          <article class="col-span-6 lg:col-span-4 bg-surface-elevated border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary uppercase">Backend</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">code</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface">PHP</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Object-oriented server logic &amp; API backends.</p>
+            </div>
+          </article>
+
+          <article class="col-span-6 lg:col-span-3 bg-surface-elevated border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase">Database</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">database</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-md text-on-surface">MySQL</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Relational schema design.</p>
+            </div>
+          </article>
+
+          <!-- JavaScript, Tailwind CSS, jQuery -->
+          <article class="col-span-6 lg:col-span-3 bg-surface-elevated border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary transition-colors">
+            <span class="font-label text-label-sm text-primary uppercase">Interactive</span>
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface">JavaScript</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">DOM &amp; async UI logic.</p>
+            </div>
+          </article>
+
+          <article class="col-span-6 lg:col-span-4 bg-surface-elevated border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary transition-colors">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">Styling System</span>
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Tailwind CSS</h3>
+              <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Utility-first responsive interfaces.</p>
+            </div>
+          </article>
+
+          <!-- Remaining Stack Row -->
+          <article class="col-span-6 sm:col-span-4 lg:col-span-2 bg-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">04</span>
+            <h3 class="font-headline text-title-lg text-on-surface">HTML &amp; CSS</h3>
+          </article>
+
+          <article class="col-span-6 sm:col-span-4 lg:col-span-2 bg-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">05</span>
+            <h3 class="font-headline text-title-lg text-on-surface">jQuery</h3>
+          </article>
+
+          <article class="col-span-6 sm:col-span-4 lg:col-span-2 bg-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">06</span>
+            <h3 class="font-headline text-title-lg text-on-surface">REST API</h3>
+          </article>
+
+          <article class="col-span-6 sm:col-span-4 lg:col-span-2 bg-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors">
+            <span class="font-label text-label-sm text-on-surface-muted uppercase">07</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Git &amp; GitHub</h3>
+          </article>
+
+          <article class="col-span-12 sm:col-span-8 lg:col-span-4 bg-surface-elevated border border-outline p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+            <div>
+              <span class="font-label text-label-sm text-primary uppercase block">Infrastructure</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Linux &amp; Ubuntu Server</h3>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">dns</span>
+          </article>
+        </div>
+
+        <!-- Subtle Tech Marquee Strip -->
+        <div class="mt-gutter-2xl border-t border-b border-outline py-gutter-md overflow-hidden">
+          <div class="animate-marquee flex items-center gap-gutter-xl font-label text-label-md text-on-surface-muted uppercase">
+            <span>LARAVEL ✳ PHP ✳ JAVASCRIPT ✳ HTML5 ✳ CSS3 ✳ JQUERY ✳ TAILWIND CSS ✳ MYSQL ✳ GIT ✳ GITHUB ✳ REST API ✳ LINUX ✳ UBUNTU SERVER ✳</span>
+            <span>LARAVEL ✳ PHP ✳ JAVASCRIPT ✳ HTML5 ✳ CSS3 ✳ JQUERY ✳ TAILWIND CSS ✳ MYSQL ✳ GIT ✳ GITHUB ✳ REST API ✳ LINUX ✳ UBUNTU SERVER ✳</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / EXPERIENCE — ALWAYS EVOLVING -->
+    <section id="experience" class="bg-surface border-b border-outline py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-section-sm">
+          <div>
+            <span class="font-label text-label-md text-primary uppercase block mb-gutter-md">
+              04 / PROFESSIONAL JOURNEY
+            </span>
+            <h2 class="font-display text-display-xl uppercase text-on-surface">
+              ALWAYS EVOLVING<span class="text-primary">.</span>
+            </h2>
+          </div>
+          <a href="#cv" class="inline-flex items-center gap-gutter-sm font-label text-label-md text-on-surface uppercase border border-outline px-gutter-lg py-gutter-md hover:border-primary hover:text-primary transition-colors self-start lg:self-auto">
+            <span>Download CV</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+          </a>
+        </div>
+
+        <!-- Full-Width Accordion Directory -->
+        <!-- COMPONENT: accordion-group -->
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="border-t border-outline divide-y divide-outline border-b border-outline">
+          <!-- Row 01 (Expanded by default to showcase state) -->
+          <details open class="group">
+            <summary class="list-none cursor-pointer py-gutter-xl px-gutter-md grid grid-cols-12 items-center gap-gutter-md hover:bg-surface-secondary transition-colors duration-state-change">
+              <div class="col-span-2 lg:col-span-1 font-label text-label-md text-primary">01</div>
+              <div class="col-span-10 lg:col-span-5 font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">
+                Web Developer
+              </div>
+              <div class="col-span-8 lg:col-span-3 font-body text-body-md text-on-surface-muted">
+                [Company / Organization]
+              </div>
+              <div class="col-span-4 lg:col-span-3 flex items-center justify-end gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">[Employment Period]</span>
+                <span class="material-symbols-outlined text-title-lg text-primary group-open:rotate-45 transition-transform duration-state-change" aria-hidden="true">add</span>
+              </div>
+            </summary>
+            <div class="px-gutter-md pb-gutter-xl pt-gutter-md bg-surface-secondary border-t border-outline-subtle grid grid-cols-12 gap-gutter-lg">
+              <div class="col-span-12 lg:col-span-6 lg:col-start-2 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary uppercase">Role &amp; Responsibilities</span>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                  [Placeholder: Peran dan tanggung jawab utama dalam membangun aplikasi web, sistem manajemen bisnis, dan integrasi database.]
+                </p>
+              </div>
+              <div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Relevant Projects &amp; Stack</span>
+                <p class="font-label text-label-md text-on-surface">
+                  SIMAS IDS · Connector Internal System · Laravel · MySQL
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <!-- Row 02 -->
+          <details class="group">
+            <summary class="list-none cursor-pointer py-gutter-xl px-gutter-md grid grid-cols-12 items-center gap-gutter-md hover:bg-surface-secondary transition-colors duration-state-change">
+              <div class="col-span-2 lg:col-span-1 font-label text-label-md text-primary">02</div>
+              <div class="col-span-10 lg:col-span-5 font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">
+                Freelance / Independent Developer
+              </div>
+              <div class="col-span-8 lg:col-span-3 font-body text-body-md text-on-surface-muted">
+                [Independent / Client Projects]
+              </div>
+              <div class="col-span-4 lg:col-span-3 flex items-center justify-end gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">[Employment Period]</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface group-open:rotate-45 transition-transform duration-state-change" aria-hidden="true">add</span>
+              </div>
+            </summary>
+            <div class="px-gutter-md pb-gutter-xl pt-gutter-md bg-surface-secondary border-t border-outline-subtle grid grid-cols-12 gap-gutter-lg">
+              <div class="col-span-12 lg:col-span-6 lg:col-start-2 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-primary uppercase">Role &amp; Responsibilities</span>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                  [Placeholder: Pengembangan sistem reservasi properti, aplikasi POS, dan website bisnis yang disesuaikan dengan kebutuhan klien.]
+                </p>
+              </div>
+              <div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">Relevant Projects &amp; Stack</span>
+                <p class="font-label text-label-md text-on-surface">
+                  Vendora POS · Villa Booking System · Tailwind CSS
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <!-- Row 03 -->
+          <details class="group">
+            <summary class="list-none cursor-pointer py-gutter-xl px-gutter-md grid grid-cols-12 items-center gap-gutter-md hover:bg-surface-secondary transition-colors duration-state-change">
+              <div class="col-span-2 lg:col-span-1 font-label text-label-md text-primary">03</div>
+              <div class="col-span-10 lg:col-span-5 font-headline text-headline-md text-on-surface group-hover:text-primary transition-colors">
+                [Additional Experience / Education]
+              </div>
+              <div class="col-span-8 lg:col-span-3 font-body text-body-md text-on-surface-muted">
+                [Institution / Studio]
+              </div>
+              <div class="col-span-4 lg:col-span-3 flex items-center justify-end gap-gutter-md">
+                <span class="font-label text-label-sm text-on-surface-muted uppercase">[Period]</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface group-open:rotate-45 transition-transform duration-state-change" aria-hidden="true">add</span>
+              </div>
+            </summary>
+            <div class="px-gutter-md pb-gutter-xl pt-gutter-md bg-surface-secondary border-t border-outline-subtle grid grid-cols-12 gap-gutter-lg">
+              <div class="col-span-12 lg:col-span-8 lg:col-start-2">
+                <p class="font-body text-body-md text-on-surface-muted">
+                  [Placeholder: Detail pengalaman tambahan, kontribusi teknis, dan pencapaian terkonfirmasi.]
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / DEVELOPER LIFE — LIFE BEYOND THE SCREEN -->
+    <section class="bg-surface-secondary border-b border-outline py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        <div class="mb-section-sm">
+          <span class="font-label text-label-md text-primary uppercase block mb-gutter-md">
+            05 / OUTSIDE THE CODE
+          </span>
+          <h2 class="font-display text-display-xl uppercase text-on-surface">
+            LIFE BEYOND <span class="text-primary">THE SCREEN.</span>
+          </h2>
+        </div>
+
+        <!-- Asymmetric Visual Collage -->
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+          <!-- Element A: Workspace Atmospheric Photo -->
+          <div class="col-span-12 lg:col-span-7">
+            <div class="border border-outline bg-surface p-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwfm_X-6I2-SD1cOO3VKM6feSafBESkXQ7MxoWGYxcZXMMHTd4_N87ku902qsscFRiWstbBzVlDwcbRAV5C10_IQerSc9lvHz3zrv2bzz4LlMMtDAH-VEryQnIOHKB1sbkTKBHJsCsVbP7HYt1IhOC8KIn24WOltakVTK9kwODOa7DQE2GX90Tar3puS4gClQiK1dAn-Y1m3ERImZSdG-Hts7U6qrr91G3ZWmc3UjHPnk8qsVOGEaPCnEO6hBE" alt="Minimalist atmospheric developer workspace" class="w-full h-[380px] object-cover">
+            </div>
+            <p class="font-label text-label-sm text-on-surface-muted uppercase mt-gutter-sm">
+              FIG. 02 — WHERE IDEAS HAPPEN.
+            </p>
+          </div>
+
+          <!-- Element B & C Column -->
+          <div class="col-span-12 lg:col-span-5 lg:mt-12 flex flex-col gap-gutter-lg">
+            <!-- Element B: Currently Building -->
+            <div class="bg-surface border border-outline p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-primary uppercase">Currently Building</span>
+                <span class="material-symbols-outlined text-title-lg text-on-surface" aria-hidden="true">north_east</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">Vendora POS</h3>
+                <p class="font-label text-label-md text-on-surface-muted uppercase mt-gutter-xs">Personal SaaS Project</p>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">
+                Merancang sistem kasir berbasis web yang ringan dan terstruktur untuk operasional retail.
+              </p>
+            </div>
+
+            <!-- Element C: Currently Exploring (Bold Electric Lime) -->
+            <div class="bg-primary text-on-primary border border-primary p-gutter-xl flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase font-bold">Currently Exploring</span>
+                <h3 class="font-headline text-headline-md">Home Server &amp; Self-Hosting.</h3>
+                <p class="font-label text-label-sm uppercase">Ubuntu Server · Networking · Automation</p>
+              </div>
+              <span class="material-symbols-outlined text-headline-lg shrink-0" aria-hidden="true">dns</span>
+            </div>
+          </div>
+
+          <!-- Element D: Location Block -->
+          <div class="col-span-12 lg:col-span-5 bg-surface border border-outline p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase">Location &amp; Local Time</span>
+              <span class="font-label text-label-md text-primary tabular-nums" id="local-clock">12:24 WIB</span>
+            </div>
+            <!-- Abstract Map SVG -->
+            <svg viewBox="0 0 320 96" class="w-full h-24 stroke-outline fill-none" aria-hidden="true">
+              <path d="M10 60 Q 70 20, 140 50 T 280 35" stroke-width="1.5" stroke-dasharray="4 4"></path>
+              <circle cx="160" cy="48" r="24" stroke="#383838" stroke-width="1"></circle>
+              <circle cx="160" cy="48" r="5" fill="#D0FF32" stroke="none"></circle>
+            </svg>
+            <div class="flex items-baseline justify-between border-t border-outline-subtle pt-gutter-md">
+              <span class="font-headline text-title-lg text-on-surface">[City, Region], Indonesia</span>
+              <span class="font-label text-label-sm text-on-surface-muted uppercase">GMT+7</span>
+            </div>
+          </div>
+
+          <!-- Element E: Personal Interests & Minimal Terminal Text -->
+          <div class="col-span-12 lg:col-span-7 bg-surface border border-outline p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div>
+              <span class="font-label text-label-sm text-primary uppercase block mb-gutter-md">Personal Interests</span>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface border border-outline px-gutter-md py-gutter-sm uppercase">Software Development</span>
+                <span class="font-label text-label-sm text-on-surface border border-outline px-gutter-md py-gutter-sm uppercase">Technology Exploration</span>
+                <span class="font-label text-label-sm text-on-surface border border-outline px-gutter-md py-gutter-sm uppercase">Side Projects</span>
+                <span class="font-label text-label-sm text-on-surface border border-outline px-gutter-md py-gutter-sm uppercase">Learning New Tools</span>
+                <span class="font-label text-label-sm text-on-surface border border-outline px-gutter-md py-gutter-sm uppercase">Home Server Experiments</span>
+              </div>
+            </div>
+            <div class="border-t border-outline-subtle pt-gutter-md font-label text-label-sm text-on-surface-muted uppercase flex flex-wrap gap-gutter-lg">
+              <span>STATUS: <strong class="text-primary font-medium">BUILDING</strong></span>
+              <span>MODE: <strong class="text-on-surface font-medium">LEARNING</strong></span>
+              <span>SYSTEM: <strong class="text-on-surface font-medium">ONLINE</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / CONTACT — LET'S BUILD TOGETHER (FULL-WIDTH ELECTRIC LIME) -->
+    <section id="contact" class="bg-primary text-on-primary border-b border-on-primary py-section-lg">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
+        <div class="flex items-start justify-between gap-gutter-lg mb-gutter-xl">
+          <span class="font-label text-label-md uppercase font-bold">
+            06 / HAVE SOMETHING IN MIND?
+          </span>
+          <span class="material-symbols-outlined text-display-lg-mobile lg:text-display-lg leading-none" aria-hidden="true">north_east</span>
+        </div>
+
+        <h2 class="font-display text-display-poster-mobile lg:text-display-poster uppercase text-on-primary mb-gutter-xl">
+          LET&#39;S BUILD<br>TOGETHER.
+        </h2>
+
+        <div class="grid grid-cols-12 gap-gutter-xl items-start pt-gutter-xl border-t border-on-primary">
+          <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-lg">
+            <p class="font-headline text-headline-sm">Every great project starts with a conversation.</p>
+            <p class="font-body text-body-lg max-w-prose">
+              Punya ide, project, atau ingin berkolaborasi? Mari berdiskusi dan membangun sesuatu yang bermanfaat.
+            </p>
+            <div class="pt-gutter-sm">
+              <button id="say-hello-btn" type="button" class="inline-flex items-center gap-gutter-md bg-on-primary text-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-wider hover:bg-surface-elevated transition-colors">
+                <span>SAY HELLO</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Direct Editorial Contact Channels -->
+          <div class="col-span-12 lg:col-span-6 lg:col-start-7 border-t border-on-primary divide-y divide-on-primary border-b border-on-primary">
+            <div class="py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <span class="font-label text-label-md uppercase font-bold">Email</span>
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span id="email-text" class="font-body text-body-md font-semibold truncate">[email@fazril.dev]</span>
+                <button id="copy-email-btn" type="button" class="shrink-0 font-label text-label-sm uppercase border border-on-primary px-gutter-sm py-gutter-xs hover:bg-on-primary hover:text-primary transition-colors">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <a href="#whatsapp" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:pl-gutter-sm transition-all">
+              <span class="font-label text-label-md uppercase font-bold">WhatsApp</span>
+              <span class="inline-flex items-center gap-gutter-sm font-body text-body-md font-semibold">[+62 xxx-xxxx-xxxx] <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span></span>
+            </a>
+            <a href="#linkedin" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:pl-gutter-sm transition-all">
+              <span class="font-label text-label-md uppercase font-bold">LinkedIn</span>
+              <span class="inline-flex items-center gap-gutter-sm font-body text-body-md font-semibold">linkedin.com/in/[username] <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span></span>
+            </a>
+            <a href="#github" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:pl-gutter-sm transition-all">
+              <span class="font-label text-label-md uppercase font-bold">GitHub</span>
+              <span class="inline-flex items-center gap-gutter-sm font-body text-body-md font-semibold">github.com/[username] <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span></span>
+            </a>
+            <a href="#instagram" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:pl-gutter-sm transition-all">
+              <span class="font-label text-label-md uppercase font-bold">Instagram</span>
+              <span class="inline-flex items-center gap-gutter-sm font-body text-body-md font-semibold">@[username] <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north_east</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER — GIANT PERSONAL WORDMARK -->
+  <footer class="bg-surface text-on-surface pt-section-md pb-gutter-2xl">
+    <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
+      <div class="border-b border-outline pb-gutter-xl mb-gutter-xl overflow-hidden">
+        <p class="font-display text-display-poster-mobile lg:text-display-poster leading-none tracking-tighter text-on-surface select-none">
+          fazril<span class="text-primary">.</span>
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-gutter-lg font-label text-label-md text-on-surface-muted uppercase">
+        <span>© 2026 Mhmd Fazril</span>
+        <span>Web Developer · Indonesia / GMT+7</span>
+        <span class="text-on-surface">Designed with purpose. Built with code.</span>
+        <a href="#top" class="text-primary hover:text-on-surface transition-colors inline-flex items-center gap-gutter-xs">
+          <span>Back to Top</span>
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">north</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuToggle = document.getElementById('menu-toggle-btn');
+      var menuClose = document.getElementById('menu-close-btn');
+      var menuOverlay = document.getElementById('mobile-menu-overlay');
+      if (menuToggle && menuClose && menuOverlay) {
+        menuToggle.addEventListener('click', function () { menuOverlay.hidden = false; });
+        menuClose.addEventListener('click', function () { menuOverlay.hidden = true; });
+        var links = menuOverlay.querySelectorAll('.menu-link');
+        links.forEach(function (link) {
+          link.addEventListener('click', function () { menuOverlay.hidden = true; });
+        });
+      }
+
+      var copyBtn = document.getElementById('copy-email-btn');
+      var emailText = document.getElementById('email-text');
+      if (copyBtn && emailText) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(emailText.textContent.trim()).catch(function () {});
+          }
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

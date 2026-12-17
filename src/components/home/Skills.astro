@@ -1,0 +1,122 @@
+---
+import { skillsMarquee } from '../../data/marquees';
+
+const marqueeText = skillsMarquee.join(' ✳ ') + ' ✳';
+const additionalSkills = ['CodeIgniter', 'Bootstrap', 'Next.js', 'NestJS', 'PostgreSQL'];
+---
+<section id="skills" class="bg-surface-secondary border-b border-outline py-section-lg">
+  <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin">
+    <div class="mb-section-sm">
+      <span class="font-label text-label-md text-primary uppercase block mb-gutter-md">
+        03 / MY DIGITAL TOOLBOX
+      </span>
+      <h2 class="font-display text-display-xl-mobile lg:text-display-xl uppercase text-on-surface">
+        <span class="block">GOOD TOOLS.</span>
+        <span class="block lg:pl-20">BETTER IDEAS<span class="text-primary">.</span></span>
+      </h2>
+    </div>
+
+    <!-- Neo-Brutalist Asymmetric Bento Grid -->
+    <div class="grid grid-cols-12 gap-gutter-md">
+      <!-- Featured Laravel Block (~40% width: 5 cols, 2 rows) -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-12 lg:col-span-5 lg:row-span-2 bg-primary text-on-primary border border-primary p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+        <div class="flex items-start justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase font-bold">Primary Framework</span>
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">deployed_code</span>
+        </div>
+        <div>
+          <h3 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg uppercase mb-gutter-sm">Laravel</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md font-medium">
+            Web Application Development — scalable backend architecture, Eloquent ORM, queues, and enterprise business workflows.
+          </p>
+        </div>
+        <div class="border-t border-on-primary pt-gutter-md flex items-center justify-between font-label text-label-sm uppercase">
+          <span>Core Stack / 01</span>
+          <span>PHP Ecosystem</span>
+        </div>
+      </article>
+
+      <!-- PHP & MySQL -->
+      <article class="col-span-6 lg:col-span-4 bg-surface-elevated border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary transition-colors">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-primary uppercase">Backend</span>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">code</span>
+        </div>
+        <div>
+          <h3 class="font-headline text-headline-md text-on-surface">PHP</h3>
+          <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Object-oriented server logic &amp; API backends.</p>
+        </div>
+      </article>
+
+      <article class="col-span-6 lg:col-span-3 bg-surface-elevated border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary transition-colors">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-muted uppercase">Database</span>
+          <span class="material-symbols-outlined text-title-lg text-on-surface-muted" aria-hidden="true">database</span>
+        </div>
+        <div>
+          <h3 class="font-headline text-headline-md text-on-surface">MySQL</h3>
+          <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Relational schema design.</p>
+        </div>
+      </article>
+
+      <!-- JavaScript, Tailwind CSS, jQuery -->
+      <article class="col-span-6 lg:col-span-3 bg-surface-elevated border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary transition-colors">
+        <span class="font-label text-label-sm text-primary uppercase">Interactive</span>
+        <div>
+          <h3 class="font-headline text-headline-sm text-on-surface">JavaScript</h3>
+          <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">DOM &amp; async UI logic.</p>
+        </div>
+      </article>
+
+      <article class="col-span-6 lg:col-span-4 bg-surface-elevated border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg hover:border-primary transition-colors">
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">Styling System</span>
+        <div>
+          <h3 class="font-headline text-headline-sm text-on-surface">Tailwind CSS</h3>
+          <p class="font-body text-body-sm text-on-surface-muted mt-gutter-xs">Utility-first responsive interfaces.</p>
+        </div>
+      </article>
+
+      <!-- Remaining Stack Row -->
+      <article class="col-span-6 sm:col-span-4 lg:col-span-2 bg-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors">
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">04</span>
+        <h3 class="font-headline text-title-lg text-on-surface">HTML &amp; CSS</h3>
+      </article>
+
+      <article class="col-span-6 sm:col-span-4 lg:col-span-2 bg-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors">
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">05</span>
+        <h3 class="font-headline text-title-lg text-on-surface">jQuery</h3>
+      </article>
+
+      <article class="col-span-6 sm:col-span-4 lg:col-span-2 bg-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors">
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">06</span>
+        <h3 class="font-headline text-title-lg text-on-surface">REST API</h3>
+      </article>
+
+      <article class="col-span-6 sm:col-span-4 lg:col-span-2 bg-surface border border-outline p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-primary transition-colors">
+        <span class="font-label text-label-sm text-on-surface-muted uppercase">07</span>
+        <h3 class="font-headline text-title-lg text-on-surface">Git &amp; GitHub</h3>
+      </article>
+
+      <article class="col-span-12 sm:col-span-8 lg:col-span-4 bg-surface-elevated border border-outline p-gutter-md flex items-center justify-between gap-gutter-md hover:border-primary transition-colors">
+        <div>
+          <span class="font-label text-label-sm text-primary uppercase block">Infrastructure</span>
+          <h3 class="font-headline text-title-lg text-on-surface">Linux &amp; Ubuntu Server</h3>
+        </div>
+        <span class="material-symbols-outlined text-headline-md text-on-surface-muted" aria-hidden="true">dns</span>
+      </article>
+      {additionalSkills.map((skill) => (
+        <article class="col-span-6 sm:col-span-4 lg:col-span-2 lg:last:col-span-4 bg-surface border border-outline p-gutter-md hover:border-primary transition-colors">
+          <h3 class="font-headline text-title-lg text-on-surface break-words">{skill}</h3>
+        </article>
+      ))}
+    </div>
+
+    <!-- Subtle Tech Marquee Strip -->
+    <div class="mt-gutter-2xl border-t border-b border-outline py-gutter-md overflow-hidden">
+      <div class="animate-marquee flex items-center gap-gutter-xl font-label text-label-md text-on-surface-muted uppercase">
+        <span>{marqueeText}</span>
+        <span aria-hidden="true">{marqueeText}</span>
+      </div>
+    </div>
+  </div>
+</section>
